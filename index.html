@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>سنة على رجلين ثابتة</title>
+<meta name="claude:search" content="Arabic daily home exercise plan for one year: ankle rehab, balance and strength. Shows today's exercises with a video link for each, a daily symptom check, a clickable 365-day map and stages that open after a therapist approves. Large type, raspberry and yellow.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d0b13);--ink:light-dark(#2a0f1a,#ffeef3);--main:light-dark(#9c1f4a,#6d1535);--soft:light-dark(#fde8ee,#35141f);--link:light-dark(#9c1f4a,#ffa9c2);--sun:#ffc83d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 19px/1.65 "Baloo Bhaijaan 2",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,6vw,52px);line-height:1.2}h2{font-size:32px;line-height:1.25;margin-bottom:12px}h3{font-size:23px;line-height:1.35}
+section,header{padding:32px max(16px,calc((100vw - 1100px)/2))}
+button,.btn{font:inherit;font-weight:700;min-height:50px;padding:8px 20px;border:2px solid var(--link);border-radius:14px;background:var(--bg);color:var(--link);cursor:pointer;text-decoration:none;display:inline-block}
+button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#2a0f1a}
+:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--main);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;align-items:center}
+header p{margin-top:8px}header .n{font-size:27px;font-weight:800;color:var(--sun)}
+#map{display:grid;grid-template-columns:repeat(27,minmax(0,1fr));gap:4px}
+#map button{min-height:0;aspect-ratio:1;padding:0;border:0;border-radius:4px;background:#ffffff38}
+#map .done{background:var(--sun)}#map .sel{outline:3px solid #fff;outline-offset:1px}
+header small{display:block;margin-top:10px;font-size:16px}
+@media(max-width:760px){header{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header>
+<div><h1>سنة على رجلين ثابتة</h1><p class="n" id="dayname"></p><p id="stagename"></p><p id="count"></p></div>
+<div><div id="map" aria-label="خريطة أيام السنة"></div><small>كل مربع يوم. الأصفر يوم خلصتيه. اضغطي على أي مربع تشوفي تمارينه.</small></div>
+</header>
+
+<style>
+#warn{background:var(--soft);padding:16px 20px;border-radius:16px;margin-top:16px}
+#warn:empty{display:none}
+#list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.ex{background:var(--soft);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.dose{font-size:24px;font-weight:800;color:var(--link)}.ex .btn{margin-top:auto;text-align:center;background:var(--main);color:#fff;border-color:var(--main)}
+.ex iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px}
+.ex ol{margin:0;padding-inline-start:26px}.ex li{margin-bottom:4px}.on{outline:4px solid var(--sun)}#prog{font-size:23px;font-weight:800;color:var(--link)}
+.big{font-size:23px;margin-top:22px;width:100%;min-height:64px}
+@media(max-width:700px){#list{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section>
+<div class="row"><button id="prev">اليوم اللي قبله</button><button id="today">النهارده</button><button id="next">اليوم اللي بعده</button></div>
+<h2 style="margin-top:24px">قبل ما تبدئي: رجلك عاملة إيه؟</h2>
+<div class="row" id="feel">
+<button data-f="ok">تمام</button><button data-f="heel">كعبي بيوجعني</button><button data-f="sore">الوجع أو التورم زاد</button><button data-f="bp">دايخة أو ضغطي عالي</button><button data-f="bad">وقعت أو رجلي اتلوت</button></div>
+<div id="warn" role="status"></div>
+<h2 id="dtitle" style="margin-top:28px"></h2><p id="dnote"></p><p id="prog" role="status"></p>
+<div id="list"></div>
+<button class="big" id="done"></button>
+</section>
+
+<style>
+.safe{background:var(--sun);color:#2a0f1a}.safe .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.safe ul{margin:8px 0 0;padding-inline-start:24px}@media(max-width:700px){.safe .cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="safe"><h2>الأمان قبل التمرين</h2><div class="cols">
+<div><h3>كل مرة</h3><ul><li>كرسي ثقيل ثابت أو رخامة المطبخ قدامك.</li><li>حذاء ثابت، وأرض ناشفة من غير سجاد بيتحرك.</li><li>حد من البيت قريب في تمارين الاتزان.</li><li>وجع خفيف وبيروح: عادي. وجع حاد: وقفي.</li></ul></div>
+<div><h3>لحد ما تظهر نتيجة الديكسا والدكتور يقول رأيه</h3><ul><li>بلاش نط أو جري.</li><li>بلاش تمارين بطن بتني الضهر.</li><li>بلاش توطية بضهر مدوّر أو لف بعنف. انزلي من الوركين والضهر مفرود.</li><li>بلاش أوزان ثقيلة.</li></ul></div>
+<div><h3>كلمي الدكتور في نفس اليوم</h3><ul><li>مش قادرة تمشي 4 خطوات، أو العظمة نفسها بتوجع بعد وقعة.</li><li>وجع مفاجئ جديد في الضهر أو الورك.</li><li>تنميل أو ضعف جديد في القدم.</li><li>تورم أو وجع أو سخونة في السمانة.</li></ul></div>
+<div><h3>اطلبي الإسعاف 123 في مصر</h3><ul><li>وجع في الصدر أو ضيق نفس شديد.</li><li>إغماء.</li><li>وقعة ومش قادرة تقومي بعدها.</li></ul></div>
+</div></section>
+
+<style>.heel{background:var(--main);color:#fff}.heel ul{margin:8px 0 0;padding-inline-start:24px}.heel div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}@media(max-width:700px){.heel div{grid-template-columns:minmax(0,1fr)}}</style>
+<section class="heel"><h2>الشوكة العظمية واللفافة الأخمصية</h2>
+<p>الشوكة ممكن تبان في الأشعة من غير ما تكون هي سبب الوجع. التركيز هنا على راحة باطن القدم وتقويته.</p>
+<div><ul><li>إطالة السمانة وباطن القدم موجودة مع تمارين كل يوم.</li><li>قبل أول خطوة الصبح: شدي السمانة بالفوطة وإنتِ على السرير.</li><li>ماتمشيش حافية، حتى في البيت.</li></ul>
+<ul><li>حذاء مبطن وثابت من ورا. والفرش الطبي بعد كشف، عشان القوس العالي.</li><li>قسّمي المشي الطويل على مشاوير قصيرة.</li><li>لو في يوم الكعب واجعك، اختاري "كعبي بيوجعني" فوق والتمارين هتتغير.</li></ul></div></section>
+
+<style>
+.bar{height:14px;border-radius:7px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;background:var(--sun)}
+.st{padding:20px 0;border-top:2px solid var(--soft);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 20px;align-items:center}
+@media(max-width:700px){.st{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section><h2>خمس مستويات، من مستوى لمستوى</h2>
+<p>المستوى بيبدأ من يوم ما الأخصائي يوافق، مش بالتاريخ. ممكن المستوى 2 يبدأ بدري لو وافق في أول جلسة. بعد كده كل مستوى محتاج أسبوعين على الأقل قبل اللي بعده.</p>
+<div id="stages"></div></section>
+
+<style>.band ul{padding-inline-start:24px;margin:8px 0 0}</style>
+<section class="band"><h2>أساتك المقاومة</h2>
+<ul><li>الأساتك بتبدأ من المستوى 2، بعد موافقة الأخصائي.</li><li>ابدئي بأخف واحد عندك. الألوان بتختلف من شركة لشركة، فاعتمدي على إحساس الشد مش اللون.</li><li>المقاومة مناسبة لو آخر عدتين فيهم مجهود، وإنتِ لسه بتتحكمي في الرجوع ببطء ومن غير وجع.</li><li>لو العدد كله بقى سهل أسبوعين ورا بعض، انقلي للأستك اللي بعده وارجعي لـ8 مرات ومجموعة أقل.</li><li>غيّري أستك واحد في المرة. الكاحل غالبًا هيحتاج أستك أخف من الضهر.</li><li>قبل كل مرة، دوّري على أي قطع أو تشقق. ثبتيه في حاجة تقيلة مابتتحركش، وماتشديهوش ناحية وشك.</li></ul></section>
+
+<style>.ask{background:var(--sun);color:#2a0f1a}.ask ul,.miss ul{padding-inline-start:24px;margin:8px 0 0}</style>
+<section><h2>الضغط والتمرين</h2><ul style="padding-inline-start:24px;margin:8px 0 0"><li>قيسي الضغط قبل التمرين وإنتِ مرتاحة. لو 180 على 110 أو أكتر، مفيش تمرين النهارده.</li><li>خدي دوا الضغط في معاده. ماتوقفيهوش وماتغيريش الجرعة عشان التمرين.</li><li>ماتكتميش نفسك، وعدّي بصوت عالي. ده بيخليكي تتنفسي.</li><li>قومي من الكرسي أو السرير بالراحة، واستني ثواني قبل ما تمشي.</li><li>اختمي بـ5 دقايق حركة هادية، وماتقفيش مرة واحدة.</li><li>الهدف مع الوقت 150 دقيقة مشي أو عجلة في الأسبوع. في المستوى 5 زودي 15 دقيقة في يومين تانيين لو كعبك مستريح.</li></ul></section>
+<section class="miss"><h2>لو فاتك أيام</h2><ul><li>كام يوم: كملي عادي من تمرين النهارده. ماتعوضيش يومين في يوم.</li><li>أكتر من أسبوعين: ابدئي بمجموعة واحدة وأستك أخف لمدة أسبوع.</li><li>بعد وقعة أو التواء جديد: ماترجعيش غير بعد كلام الدكتور، وغالبًا من مستوى أقل.</li></ul></section>
+<section class="ask"><h2>أسئلة للدكتور والأخصائي</h2><ul><li>محتاجة رباط أو دعامة للكاحل؟ أنهي نوع، وألبسها إمتى؟</li><li>ينفع أبدأ الاتزان والأستك من دلوقتي وأنا ساندة؟</li><li>القوس العالي في الرجلين محتاج فحص أعصاب أو فرش طبي؟</li><li>نتيجة الديكسا بتغيّر إيه في التمارين؟ ومحتاجة تحليل فيتامين د؟</li><li>في دوا من اللي باخده بيعمل دوخة أو بيزود خطر الوقوع؟</li><li>ممكن أضيف حركة فيها دبّ خفيف لتقوية العضم، ولا كعبي وكاحلي ما يستحملوش؟</li></ul></section>
+
+<style>.gym{background:var(--soft)}.gym ul{padding-inline-start:24px;margin:8px 0 0}</style>
+<section class="gym"><h2>لو هتروحي جيم حقيقي</h2>
+<ul><li>بعد نتيجة الديكسا وموافقة الدكتور، ومن المستوى الرابع.</li><li>قولي للمدرب على الكاحل وعلى نتيجة الديكسا.</li><li>مناسب غالبًا مع إشراف: جهاز ضغط الأرجل بوزن خفيف، السحب وإنتِ قاعدة، والعجلة الثابتة.</li><li>ابعدي عن أجهزة البطن اللي بتني الضهر، أجهزة لف الوسط، والنط.</li></ul></section>
+
+<style>
+#lib{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}#lib a{color:var(--link);padding:12px 0;border-bottom:2px solid var(--soft);font-weight:700}
+@media(max-width:700px){#lib{grid-template-columns:minmax(0,1fr)}}
+input{font:inherit;min-height:50px;padding:6px 12px;border:2px solid var(--link);border-radius:12px;background:var(--bg);color:var(--ink)}
+footer{font-size:16px;margin-top:28px}
+</style>
+<section><h2>كل الفيديوهات</h2><p>معظم الفيديوهات بالإنجليزي، فاتفرجي على الحركة، والعدد والشرح العربي خديهم من هنا.</p><div id="lib"></div>
+<h2 style="margin-top:32px">تاريخ البداية</h2><div class="row"><label for="start">أول يوم في البرنامج</label><input type="date" id="start"></div>
+<p id="store" style="margin-top:10px">العلامات بتتحفظ على الجهاز والمتصفح ده بس. افتحي الموقع دايمًا من نفس الموبايل.</p>
+<footer>برنامج عام للمساعدة ومش بديل عن الدكتور أو أخصائي العلاج الطبيعي. كلامهم يمشي على أي حاجة مكتوبة هنا. جدول التقوية والاتزان مسترشد بـ<a style="color:var(--link)" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9304091" target="_blank" rel="noopener">الإجماع البريطاني للتمارين مع هشاشة العظام، 2022</a>.</footer></section>
+
+<script>
+{
+const $=i=>document.getElementById(i), ar=n=>n.toLocaleString('ar-EG');
+// نوع الجرعة: m حركة، s تقوية، h ثبات بالثواني، t إطالة، w مشي
+const EX={
+pumps:['تحريك القدم لفوق وتحت','m','s1uDFu_236k'],
+abc:['رسم الحروف بالقدم','m','paZ6T7EbmqM'],
+towel:['شد السمانة بالفوطة','t','0YPe1-ml4NE'],
+sole:['إطالة باطن القدم','t','FtbKGWfQVCk'],
+short:['تقوية قوس القدم','m','Y6jYkTGRfBY'],
+seatheel:['رفع الكعب والمشط من على الكرسي','m','ohvR3shCV90'],
+ever:['زق القدم لبره بالأستك','s','xfrncpP5ONQ'],
+four:['الأستك في 4 اتجاهات','s','bSgoNvcZGG4'],
+shift:['نقل الوزن بين الرجلين','h','BpFvOf9fcok'],
+tandem:['قدم قدام قدم','h','ra7tzlPxnsQ'],
+single:['الوقوف على رجل واحدة','h','R4UlDCakzMA'],
+heel:['رفع الكعبين وإنتِ واقفة','s','1G3YkszbWnI'],
+sit:['القيام والقعود من الكرسي','s','y6NUWq_AEvI'],
+hip:['رفع الرجل للجنب','s','zYCLfFC77hI'],
+wall:['الضغط على الحيطة','s','jAUeJV4TCus'],
+rowx:['السحب بالأستك وإنتِ قاعدة','s','aSv45T0FZ3I'],
+pull:['فتح الأستك قدام الصدر','s','Qc34AEjOmek'],
+walk:['المشي','w',null]};
+// التفاصيل: الأدوات، الخطوات، خدي بالك، بيفيد في إيه
+const DT={"pumps": ["كرسي أو سرير", "اقعدي وضهرك مسنود ومدّي رجلك.|شدي مشط القدم ناحيتك واثبتي ثانيتين.|نزلي المشط لتحت بهدوء واثبتي ثانيتين. دي عدة واحدة.", "ماتستعجليش، والركبة ماتتحركش.", "باطن الساق ومفصل الكاحل"],
+"abc": ["كرسي", "اقعدي وارفعي القدم عن الأرض شوية.|تخيلي إن صباعك الكبير قلم وارسمي حرف في الهوا.|كل حرف عدة واحدة. ارتاحي وكملي بالرجل التانية.", "الحركة من الكاحل مش من الركبة. صغّري الحرف لو في وجع.", "حركة الكاحل في كل الاتجاهات"],
+"towel": ["فوطة طويلة", "اقعدي على السرير وضهرك مفرود ورجلك ممدودة.|لفي الفوطة حوالين مشط القدم.|اسحبي ناحيتك لحد ما تحسي بشد مريح، واثبتي وإنتِ بتتنفسي.|سيبي بالراحة وكرري.", "ماتوطيش بضهرك عشان توصلي. طوّلي الفوطة بدل كده.", "السمانة وورا الكعب"],
+"sole": ["كرسي", "اقعدي وحطي القدم على الركبة التانية.|امسكي صوابع رجلك وشديها لفوق ناحية الساق.|اثبتي لما تحسي بشد في باطن القدم، وبعدين سيبي.", "شد مش وجع. لو رفع الرجل صعب أو بيوجع الورك، اعملي شد الفوطة بداله.", "باطن القدم واللفافة"],
+"short": ["كرسي", "اقعدي والقدم كلها على الأرض.|اسحبي مشط القدم ناحية الكعب كأنك بتقصّري القدم.|اثبتي 5 ثواني، وبعدين سيبي. دي عدة واحدة.", "الصوابع تفضل مفرودة ومش ماسكة في الأرض.", "العضلات الصغيرة في باطن القدم"],
+"seatheel": ["كرسي ثابت", "اقعدي والقدمين على الأرض تحت الركبتين.|ارفعي الكعبين واثبتي ثانيتين ونزلي.|ارفعي المشطين واثبتي ثانيتين ونزلي. الاتنين مع بعض عدة واحدة.", "ماتميليش القدم على حرفها الخارجي.", "السمانة وقدام الساق"],
+"ever": ["أستك خفيف وكرسي", "اقعدي ورجلك ممدودة، والأستك حوالين مشط القدم ومتثبت من الناحية التانية.|حركي مشط القدم لبره على عدتين.|اثبتي ثانية، وارجعي على 3 عدات.|خلصي العدد وبدّلي الرجل.", "الركبة والورك ثابتين. لو مش قادرة ترجعي ببطء، الأستك تقيل.", "عضلات بره الساق اللي بتمنع الالتواء"],
+"four": ["أستك خفيف وكرسي", "اقعدي ورجلك ممدودة، والأستك متثبت كويس.|اعملي العدد كله في اتجاه واحد: المشط لتحت.|غيّري مكان الأستك وكرري لفوق، وبعدين لبره، وبعدين لجوه.|العدد المكتوب لكل اتجاه.", "ارجعي ببطء وماتسيبيش الأستك يشدك.", "كل العضلات حوالين الكاحل"],
+"shift": ["رخامة المطبخ", "اقفي وإيديكي على الرخامة والقدمين بعرض الحوض.|انقلي وزنك على رجل من غير ما ترفعي التانية، واثبتي ثانيتين.|انقلي على الرجل التانية، وكملي لحد ما الوقت يخلص.", "حملي على الرجل المصابة بالتدريج، وماتميليش من وسطك.", "الاتزان وثقة الرجل في الوزن"],
+"tandem": ["رخامة المطبخ", "اقفي وإيديكي على الرخامة.|حطي كعب رجل قدام صوابع التانية على خط واحد.|بصي قدامك واثبتي الوقت المكتوب، وبعدين بدّلي مين قدام.", "ماتبصيش لرجلك. لو صعبة، سيبي مسافة بين القدمين.", "الاتزان وثبات الكاحل"],
+"single": ["رخامة المطبخ", "اقفي وامسكي بإيديكي الاتنين.|ارفعي رجل سنة صغيرة عن الأرض.|اثبتي على قد ما تقدري لحد الوقت المكتوب، نزلي وبدّلي.", "ماتسيبيش الرخامة إلا لما الأخصائي يقول. نزلي رجلك أول ما تتهزي.", "الاتزان ومنع الالتواء"],
+"heel": ["رخامة المطبخ", "اقفي وامسكي الرخامة والقدمين بعرض الحوض.|ارفعي الكعبين الاتنين على عدتين.|اثبتي ثانية، وانزلي على 3 عدات.", "الوزن على الصباع الكبير مش على حرف القدم. وقفي لو الكعب وجعك.", "السمانة ودعم القدم"],
+"sit": ["كرسي ثابت لازق في الحيطة", "اقعدي على طرف الكرسي والقدمين ورا الركبتين شوية.|ميلي لقدام من الوركين والضهر مفرود.|زقي الأرض وقومي. استخدمي إيديكي لو محتاجة.|اقعدي على 3 عدات. دي عدة واحدة.", "ماترميش نفسك على الكرسي، والركبتين مايدخلوش لجوه.", "الفخذ والمؤخرة، وعضم الورك"],
+"hip": ["كرسي ثقيل أو رخامة", "اقفي وامسكي السند.|ارفعي رجل للجنب شوية وصوابعها لقدام.|اثبتي ثانية وانزلي ببطء.|خلصي العدد وبدّلي الرجل.", "الجسم مايميلش. الرفعة الصغيرة الصح أحسن من العالية.", "جنب الورك، وده بيثبّت المشي"],
+"wall": ["حيطة فاضية", "اقفي على بعد دراع من الحيطة وإيديكي عليها في مستوى الصدر.|اتني الكوعين وقربي على 3 عدات.|زقي وارجعي وإنتِ بتطلّعي النفس.", "الجسم خط واحد من الراس للكعب، والوسط مايقعش.", "الصدر والدراعات وعضم الرسغ"],
+"rowx": ["أستك وكرسي", "اقعدي والأستك متثبت في حاجة ثابتة قدامك.|اسحبي ناحية وسطك والكوعين جنبك.|ضمي لوحين الكتف ثانيتين، وارجعي ببطء.", "الكتاف ماترتفعش ناحية الودن، والضهر مايرجعش لورا.", "أعلى الضهر وفرد القامة"],
+"pull": ["أستك خفيف", "اقعدي أو اقفي وامسكي الأستك قدام صدرك.|افتحي دراعاتك للجنب لحد ما الأستك يقرب من صدرك.|ضمي لوحين الكتف ثانيتين، وارجعي ببطء.", "ماترجعيش راسك لورا، وماتكتميش نفسك.", "الضهر والكتاف وفرد القامة"],
+"walk": ["حذاء مبطن ثابت", "ابدئي دقيقتين ببطء.|زودي لسرعة تقدري تتكلمي معاها.|اختمي بدقيقتين ببطء.", "لو الكعب أو الكاحل وجعك، وقفي وقسّمي الوقت على مرتين. العجلة الثابتة بديل كويس.", "القلب والعضم والنفسية"]};
+// كل مرحلة: الاسم، أول يوم، شرط الفتح، تمارين التقوية، الاتزان، الحركة، دقايق المشي (من، إلى)
+const ST=[
+['بداية هادية',1,'مفتوحة من البداية. كلها وإنتِ قاعدة.',['pumps','abc','seatheel','towel'],['pumps','short','towel','sole'],['pumps','abc','towel','sole'],[5,10]],
+['أول تقوية',29,'التورم قل، والمشي مريح، والأخصائي وافق على الأستك والوقوف.',['ever','seatheel','sit','rowx'],['shift','tandem','short'],['shift','pumps','towel','sole'],[10,15]],
+['ثبات واتزان',85,'الأستك من غير وجع، والوقوف قدم قدام قدم ثابت مع السند.',['four','heel','sit','hip','rowx'],['shift','tandem','single'],['tandem','short','towel','sole'],[15,20]],
+['جيم البيت',169,'نتيجة الديكسا ظهرت، والدكتور شافها ووافق على زيادة التقوية.',[['sit','heel','four','wall','rowx'],['sit','hip','four','wall','pull'],['heel','hip','ever','rowx','pull']],['tandem','single','short'],['single','short','towel','sole'],[25,35]],
+['محافظة طول العمر',267,'المستوى الرابع ماشي من غير وجع أو وقوع، والأخصائي راجع البرنامج.',[['sit','heel','four','wall','rowx'],['sit','hip','four','wall','pull'],['heel','hip','ever','rowx','pull']],['tandem','single','shift'],['single','short','towel','sole'],[35,40]]];
+let S={start:null,done:{},feel:{},open:{},ex:{}}, mem=true;
+try{const r=JSON.parse(localStorage.getItem('ankle-year')||'null');if(r)S={...S,...r}}catch(e){mem=false}
+const save=()=>{try{localStorage.setItem('ankle-year',JSON.stringify(S))}catch(e){$('store').textContent='المتصفح ده مش بيحفظ العلامات. افتحي الموقع من متصفح عادي مش خفي.'}};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const at=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+if(!S.start){S.start=iso(new Date())}save();
+const now=()=>{const t=new Date();return Math.min(365,Math.max(1,Math.round((new Date(t.getFullYear(),t.getMonth(),t.getDate())-at(S.start))/864e5)+1))};
+let day=now();
+const LEN=ST.map((x,k)=>(ST[k+1]?ST[k+1][1]:366)-x[1]);
+// S.open[k] = رقم اليوم اللي المستوى اتفتح فيه
+if(!S.v){for(const k in S.open)S.open[k]=ST[k][1];S.v=2;save()}
+const from=k=>k?S.open[k]:1;
+const active=d=>{let i=0;while(ST[i+1]&&S.open[i+1]&&d>=S.open[i+1])i++;return i};
+const dose=(id,i,d)=>{
+ const t=EX[id][1], wk=Math.floor((d-from(i))/7), f=Math.min(1,wk/Math.max(1,LEN[i]/7-1));
+ if(t==='w'){const[a,b]=ST[i][6];return ar(Math.round(a+(b-a)*f))+' دقيقة'}
+ if(t==='t')return 'ثبات '+ar(20)+' ثانية × '+ar(3)+' لكل رجل';
+ if(t==='h')return ar(i===4?30:i===3?Math.round((20+10*f)/5)*5:Math.round((10+20*f)/5)*5)+' ثانية × '+ar(3);
+ if(t==='m'){const c=8+Math.round(4*f);return ar(c)+(c>10?' مرة':' مرات')+' × '+ar(2)}
+ const sets=[1,f<.5?1:2,2,f<.5?2:3,3][i],reps=i===4?10:8+Math.round(4*(f===1?1:(f*2)%1));
+ return ar(reps)+(reps>10?' مرة':' مرات')+' × '+ar(sets)+(sets===1?' مجموعة':' مجموعات')};
+const plan=d=>{
+ const p=base(d);if(['bad','bp','sore'].includes(S.feel[d]))return p;
+ if(S.feel[d]==='heel'){p.x=p.x.filter(x=>!['walk','heel','single','seatheel'].includes(x));p.n='شيلنا المشي ورفع الكعبين النهارده.'}
+ p.x=[...new Set([...p.x,'towel','sole'])];return p};
+const base=d=>{
+ const i=active(d),s=ST[i],date=at(S.start);date.setDate(date.getDate()+d-1);const w=date.getDay();
+ if(S.feel[d]==='bad'||S.feel[d]==='bp')return{t:'النهارده من غير تمارين',n:'',x:[],date,i};
+ if(S.feel[d]==='sore')return{t:'يوم خفيف',n:'حركة بسيطة من غير وجع بس.',x:['pumps','abc'],date,i};
+ if(w===5)return{t:'الجمعة: راحة وإطالة',n:'الراحة جزء من البرنامج.',x:['towel','sole'],date,i};
+ if(w===6||w===1||w===3)return{t:i?'يوم تقوية':'يوم حركة هادية',n:i?'سخني الأول 3 دقايق: مشي في المكان وإنتِ ساندة، وحركي القدم لفوق وتحت. طلّعي النفس مع المجهود وماتكتميهوش. ارتاحي دقيقة بين المجموعات، وممكن تقسمي التمارين على مرتين في اليوم.':'كل التمارين وإنتِ قاعدة.',x:Array.isArray(s[3][0])?s[3][w===6?0:w===1?1:2]:s[3],date,i};
+ if(w===2)return{t:i?'يوم اتزان خفيف ومشي':'يوم حركة ومشي',n:i?'إيدك على الرخامة وحد قريب منك، واتنفسي عادي طول الثبات.':'خدي وقتك.',x:[...s[5],'walk'],date,i};
+ return{t:i?'يوم اتزان':'يوم قدم ومشي',n:i?'إيدك على الرخامة وحد قريب منك، واتنفسي عادي طول الثبات.':'خدي وقتك.',x:[...s[4],'walk'],date,i}};
+const url=v=>'https://www.youtube.com/watch?v='+v, canEmbed=location.hostname.endsWith('.github.io');
+const MSG={ok:'',bp:'مفيش تمارين النهارده. اقعدي وارتاحي 5 دقايق وقيسي الضغط، وقيسيه تاني بعدها. لو 180 على 110 أو أكتر، كلمي الدكتور النهارده. لو فوق 180 على 120 ومعاه وجع صدر أو ضهر، ضيق نفس، تنميل أو ضعف، زغللة أو صعوبة كلام: اتصلي بالإسعاف 123 فورًا.',heel:'ريّحي كعبك النهارده: حذاء مبطن حتى جوه البيت، ومن غير وقوف طويل. لو الوجع مستمر أكتر من أسبوع أو بيصحّيكي من النوم، كلمي الدكتور.',sore:'خففنا تمارين النهارده. ارفعي رجلك على مخدات 15 دقيقة. لو الزيادة فضلت أكتر من يومين، كلمي الأخصائي.',bad:'ماتتمرنيش النهارده. لو مش قادرة تمشي 4 خطوات، أو العظمة بتوجع لما تضغطي عليها، أو في وجع جديد في الضهر أو الورك، لازم كشف النهارده. وفي كل الأحوال كلمي الدكتور قبل ما ترجعي للتمارين.'};
+$('map').innerHTML=Array.from({length:365},(_,k)=>`<button data-d="${k+1}" aria-label="يوم ${k+1}"></button>`).join('');
+$('lib').innerHTML=Object.values(EX).filter(e=>e[2]).map(e=>`<a href="${url(e[2])}" target="_blank" rel="noopener">${e[0]}</a>`).join('')+`<a href="${url('URnH4BXlzrQ')}" target="_blank" rel="noopener">بالعربي: 5 تمارين للكاحل</a>`;
+const ck=id=>!!(S.ex[day]||{})[id];
+const draw=()=>{
+ const p=plan(day),n=Object.keys(S.done).length;
+ $('dayname').textContent='يوم '+ar(day)+' من '+ar(365)+(day===now()?'، النهارده':'');
+ $('stagename').textContent=p.date.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'})+'. المستوى '+ar(p.i+1)+' من '+ar(5)+': '+ST[p.i][0];
+ $('count').textContent='خلصتِ '+ar(n)+' يوم';
+ document.querySelectorAll('#map button').forEach(b=>{b.className=(S.done[b.dataset.d]?'done ':'')+(+b.dataset.d===day?'sel':'')});
+ document.querySelectorAll('#feel button').forEach(b=>b.setAttribute('aria-pressed',S.feel[day]===b.dataset.f));
+ $('warn').textContent=MSG[S.feel[day]]||'';
+ $('dtitle').textContent=p.t;$('dnote').textContent=p.n;$('prog').textContent=p.x.length?'خلصتِ '+ar(p.x.filter(ck).length)+' من '+ar(p.x.length)+' تمارين النهارده':'';
+ $('list').innerHTML=p.x.map(id=>{const e=EX[id];return`<article class="ex ${ck(id)?'on':''}"><h3>${e[0]}</h3><p class="dose">${dose(id,p.i,day)}</p><p><b>محتاجة:</b> ${DT[id][0]}</p><ol>${DT[id][1].split('|').map(x=>`<li>${x}</li>`).join('')}</ol><p><b>خدي بالك:</b> ${DT[id][2]}</p><p><b>بيفيد:</b> ${DT[id][3]}</p>${e[2]?`<a class="btn" data-v="${e[2]}" href="${url(e[2])}" target="_blank" rel="noopener">شوفي الفيديو</a>`:''}<button data-c="${id}" aria-pressed="${ck(id)}" ${day>now()?'disabled':''}>${ck(id)?'✓ خلصته':'علّمي إنك خلصتيه'}</button></article>`}).join('');
+ $('done').hidden=['bad','bp'].includes(S.feel[day])||day>now();$('done').textContent=S.done[day]?'اليوم ده خلص. اضغطي للتراجع':'علّمي على كل تمارين اليوم';$('done').setAttribute('aria-pressed',!!S.done[day]);
+ $('prev').disabled=day===1;$('next').disabled=day===365;$('start').value=S.start;
+ $('stages').innerHTML=ST.map((s,k)=>`<div class="st"><div><h3>المستوى ${ar(k+1)}: ${s[0]}</h3><p>${s[2]}</p><p>${k&&!S.open[k]?'المدة المعتادة: '+ar(Math.round(LEN[k]/7))+' أسبوع':S.open[k]||!k?'بدأ يوم '+ar(from(k)):''}</p>${k&&!S.open[k]?'':bar(k)}</div>${k?`<button data-s="${k}" aria-pressed="${!!S.open[k]}" ${S.open[k]||can(k)?'':'disabled'}>${S.open[k]?'مفتوحة':'الأخصائي وافق'}</button>`:''}</div>`).join('')};
+const can=k=>k===1||(!!S.open[k-1]&&now()-S.open[k-1]>=14);
+const bar=k=>{const a=from(k),b=S.open[k+1]||366,n=Object.keys(S.done).filter(d=>d>=a&&d<b).length;return`<p>خلصتِ ${ar(n)} يوم في المستوى ده</p><div class="bar"><i style="width:${Math.min(100,n/LEN[k]*100)}%"></i></div>`};
+const go=d=>{day=Math.min(365,Math.max(1,d));draw()};
+$('prev').onclick=()=>go(day-1);$('next').onclick=()=>go(day+1);$('today').onclick=()=>go(now());
+$('map').onclick=e=>{const d=e.target.dataset.d;if(d)go(+d)};
+$('feel').onclick=e=>{const f=e.target.dataset.f;if(!f)return;if(S.feel[day]===f)delete S.feel[day];else S.feel[day]=f;if(f==='bad'||f==='bp'){delete S.done[day];delete S.ex[day]}save();draw()};
+$('done').onclick=()=>{if(S.done[day]){delete S.done[day];delete S.ex[day]}else{S.done[day]=1;S.ex[day]=Object.fromEntries(plan(day).x.map(x=>[x,1]))}save();draw()};
+$('stages').onclick=e=>{const k=+e.target.dataset.s;if(!k)return;if(S.open[k])for(let j=k;j<ST.length;j++)delete S.open[j];else if(can(k))S.open[k]=now();save();draw()};
+$('start').onchange=e=>{if(!e.target.value)return;const b=now();S.start=e.target.value;const m=now()-b;for(const k in S.open)S.open[k]=Math.min(365,Math.max(1,S.open[k]+m));save();go(now())};
+$('list').onclick=e=>{const c=e.target.dataset.c;if(c){const o=S.ex[day]||(S.ex[day]={});if(o[c])delete o[c];else o[c]=1;if(plan(day).x.every(ck))S.done[day]=1;else delete S.done[day];save();const y=scrollY;draw();scrollTo(0,y);document.querySelector(`[data-c="${c}"]`)?.focus({preventScroll:true});return}const v=e.target.dataset.v;if(!v||!canEmbed)return;e.preventDefault();const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+v+'?autoplay=1&rel=0';f.allow='autoplay; encrypted-media; fullscreen';f.referrerPolicy='strict-origin-when-cross-origin';f.title='فيديو التمرين';const l=document.createElement('a');l.href=url(v);l.target='_blank';l.rel='noopener';l.className='btn';l.textContent='لو مش شغال، افتحيه على يوتيوب';e.target.replaceWith(f,l)};
+if(!mem)$('store').textContent='المتصفح ده مش بيحفظ العلامات.';
+draw();
+}
+</script>
+<style>button:disabled{opacity:.45;cursor:default}[hidden]{display:none!important}</style>
+</body>
+</html>
