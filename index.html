@@ -2,236 +2,562 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#9c1f4a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="تماريني">
 <title>سنة على رجلين ثابتة</title>
-<meta name="claude:search" content="Arabic daily home exercise plan for one year: ankle rehab, balance and strength. Shows today's exercises with a video link for each, a daily symptom check, a clickable 365-day map and stages that open after a therapist approves. Large type, raspberry and yellow.">
+<meta name="claude:search" content="Arabic home exercise and food app for one year: whole-body strength, ankle rehab and balance. Five tabs: today's exercises with a video and a tick for each, a 30-day Egyptian menu with a weekly shopping list, a log for blood pressure, weight, monthly measures, lab results and notes with a summary to copy for the doctor, a 365-day map with five levels, and safety guidance. Installable, large type, raspberry and yellow.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:#fff;--ink:#2a0f1a;--main:#9c1f4a;--soft:#fde8ee;--link:#9c1f4a;--sun:#ffc83d}
-@media (prefers-color-scheme:dark){:root{--bg:#1d0b13;--ink:#ffeef3;--main:#6d1535;--soft:#35141f;--link:#ffa9c2}}
-@supports (color:light-dark(#fff,#000)){:root{color-scheme:light dark;--bg:light-dark(#fff,#1d0b13);--ink:light-dark(#2a0f1a,#ffeef3);--main:light-dark(#9c1f4a,#6d1535);--soft:light-dark(#fde8ee,#35141f);--link:light-dark(#9c1f4a,#ffa9c2);--sun:#ffc83d}}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--bg:#fff;--ink:#2a0f1a;--main:#9c1f4a;--soft:#fde8ee;--link:#9c1f4a;--sun:#ffc83d}
+@supports (color:light-dark(#000,#fff)){
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d0b13);--ink:light-dark(#2a0f1a,#ffeef3);--main:light-dark(#9c1f4a,#6d1535);--soft:light-dark(#fde8ee,#35141f);--link:light-dark(#9c1f4a,#ffa9c2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 19px/1.65 "Baloo Bhaijaan 2",Tahoma,sans-serif;overflow-x:clip}
-h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,6vw,52px);line-height:1.2}h2{font-size:32px;line-height:1.25;margin-bottom:12px}h3{font-size:23px;line-height:1.35}
-section,header{padding:32px max(16px,calc((100vw - 1100px)/2))}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 19px/1.65 "Baloo Bhaijaan 2",Tahoma,sans-serif;overflow-x:hidden;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3,p{margin:0}h1{font-size:26px;line-height:1.25}h2{font-size:29px;line-height:1.25;margin-bottom:12px}h3{font-size:23px;line-height:1.35}
+section,header{padding:28px max(16px,calc((100vw - 900px)/2))}
+header{background:var(--main);color:#fff;padding-top:calc(18px + env(safe-area-inset-top,0px));padding-bottom:18px}
+header .n{font-size:22px;font-weight:800;color:var(--sun)}
+a{color:var(--link)}
 button,.btn{font:inherit;font-weight:700;min-height:50px;padding:8px 20px;border:2px solid var(--link);border-radius:14px;background:var(--bg);color:var(--link);cursor:pointer;text-decoration:none;display:inline-block}
 button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#2a0f1a}
+button:disabled{opacity:.45;cursor:default}[hidden]{display:none!important}
 :focus-visible{outline:4px solid var(--sun);outline-offset:3px}
+input,select,textarea{font:inherit;min-height:50px;padding:6px 12px;border:2px solid var(--link);border-radius:12px;background:var(--bg);color:var(--ink)}
+textarea{width:100%;display:block;line-height:1.6}select{max-width:100%}
+ul,ol{margin:8px 0 0;padding-inline-start:24px}li{margin-bottom:4px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.dn button{flex:1 1 0;padding:8px 6px}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;align-items:end}.f label{display:block;font-weight:700}.f input,.f select{display:block;width:100%}
+.mt,#bavg{margin-top:16px}.msg{font-size:22px;font-weight:700;margin:14px 0}.msg:empty{display:none}
+details{margin-top:16px}summary{cursor:pointer;font-weight:700;color:var(--link);min-height:44px;padding:8px 0}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--bg);border-top:2px solid var(--soft);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:72px;font-size:15px;font-weight:700;color:var(--ink);text-decoration:none}
+.tabs a[aria-current=page]{color:var(--link);box-shadow:inset 0 5px 0 var(--sun)}
+.tabs svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.due{background:var(--sun);color:#2a0f1a;padding:14px 18px;border-radius:16px;margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.cups{display:flex;gap:6px;margin-top:8px}.cups i{flex:1;height:14px;border-radius:7px;background:var(--bg)}.cups i.f{background:var(--link)}
+.due .btn{background:#2a0f1a;border-color:#2a0f1a;color:#fff}
+#warn{background:var(--soft);padding:16px 20px;border-radius:16px;margin-top:16px}#warn:empty{display:none}
+#list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:20px}
+.ex{background:var(--soft);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.ex .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.chip{font-size:15px;font-weight:700;padding:2px 12px;border-radius:99px;background:var(--bg);color:var(--link);white-space:nowrap}
+.dose{font-size:24px;font-weight:800;color:var(--link)}
+.ex details{margin-top:0}.ex iframe{width:100%;aspect-ratio:16/9;min-height:180px;border:0;border-radius:12px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}.acts>*{flex:1 1 150px;text-align:center}
+.acts .btn{background:var(--main);color:#fff;border-color:var(--main)}
+.on{outline:4px solid var(--sun)}#prog{font-size:22px;font-weight:800;color:var(--link)}
+.big{font-size:22px;margin-top:20px;width:100%;min-height:64px}
+.meal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}.meal div,.box{background:var(--soft);border-radius:20px;padding:18px 20px}
+#mon div{padding:12px 0;border-bottom:2px solid var(--soft)}#mon p{margin-top:2px}
+.lg div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center;padding:8px 0;border-bottom:2px solid var(--soft)}.lg b{display:block;font-size:21px}.lg button{min-height:44px;padding:4px 14px}
+.soft .lg div{border-color:var(--bg)}
+.safe,.ask{background:var(--sun);color:#2a0f1a}.heel{background:var(--main);color:#fff}.soft{background:var(--soft)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px}
+.bar{height:14px;border-radius:7px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;background:var(--sun)}
+.st{padding:18px 0;border-top:2px solid var(--soft);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 20px;align-items:center}
+.stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.stat div{background:var(--soft);border-radius:16px;padding:12px;text-align:center}.stat b{display:block;font-size:30px;line-height:1.3;color:var(--link)}
+.mapbox{background:var(--main);color:#fff;border-radius:20px;padding:16px;margin-top:18px}.mapbox small{display:block;margin-top:10px;font-size:16px}
+#map{display:grid;grid-template-columns:repeat(auto-fill,minmax(18px,1fr));gap:4px}
+#map button{min-height:18px;aspect-ratio:1;padding:0;border:0;border-radius:4px;background:rgba(255,255,255,.22)}
+#map .done{background:var(--sun)}#map .sel{outline:3px solid #fff;outline-offset:1px}
+#lib{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}#lib a{padding:12px 0;border-bottom:2px solid var(--soft);font-weight:700}
+footer{font-size:16px;margin-top:24px}
+@media(max-width:700px){#list,.meal,.g2,#lib{grid-template-columns:minmax(0,1fr)}.st{grid-template-columns:minmax(0,1fr)}h2{font-size:26px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<style>
-header{background:var(--main);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;align-items:center}
-header p{margin-top:8px}header .n{font-size:27px;font-weight:800;color:var(--sun)}
-#map{display:grid;grid-template-columns:repeat(27,minmax(0,1fr));gap:4px}
-#map button{min-height:0;aspect-ratio:1;padding:0;border:0;border-radius:4px;background:#ffffff38}
-#map .done{background:var(--sun)}#map .sel{outline:3px solid #fff;outline-offset:1px}
-header small{display:block;margin-top:10px;font-size:16px}
-@media(max-width:760px){header{grid-template-columns:minmax(0,1fr)}}
-</style>
-<header>
-<div><h1>سنة على رجلين ثابتة</h1><p class="n" id="dayname"></p><p id="stagename"></p><p id="count"></p></div>
-<div><div id="map" aria-label="خريطة أيام السنة"></div><small>كل مربع يوم. الأصفر يوم خلصتيه. اضغطي على أي مربع تشوفي تمارينه.</small></div>
-</header>
+<header><h1>سنة على رجلين ثابتة</h1><p class="n" id="dayname"></p><p id="stagename"></p></header>
+<main>
 
-<style>
-#warn{background:var(--soft);padding:16px 20px;border-radius:16px;margin-top:16px}
-#warn:empty{display:none}
-#list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
-.ex{background:var(--soft);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px}
-.dose{font-size:24px;font-weight:800;color:var(--link)}.ex .btn{margin-top:auto;text-align:center;background:var(--main);color:#fff;border-color:var(--main)}
-.ex iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px}
-.ex ol{margin:0;padding-inline-start:26px}.ex li{margin-bottom:4px}.on{outline:4px solid var(--sun)}#prog{font-size:23px;font-weight:800;color:var(--link)}
-.big{font-size:23px;margin-top:22px;width:100%;min-height:64px}
-@media(max-width:700px){#list{grid-template-columns:minmax(0,1fr)}}
-</style>
+<div class="view" id="v-today">
 <section>
-<div class="row"><button id="prev">اليوم اللي قبله</button><button id="today">النهارده</button><button id="next">اليوم اللي بعده</button></div>
-<h2 style="margin-top:24px">قبل ما تبدئي: رجلك عاملة إيه؟</h2>
+<div class="row dn"><button data-go="-1">اللي قبله</button><button data-go="0">النهارده</button><button data-go="1">اللي بعده</button></div>
+<div class="due" id="due" hidden></div>
+<div class="box mt" id="h2o" hidden><div class="row" style="justify-content:space-between"><h3>الميه النهارده</h3><b class="dose" id="hn"></b></div>
+<div class="cups" id="hd" aria-hidden="true"></div><p id="hm" role="status" class="mt"></p>
+<div class="row mt"><button id="hp">شربت كوباية</button><button id="hu">تراجع</button></div>
+<details><summary>عايزة الموبايل ينبّهك بصوت؟</summary><p>التطبيق بيفكّرك لما تفتحيه بس. عشان الموبايل ينبّه وهو مقفول:</p><ul><li>أسهل حاجة: منبّهات في ساعة الموبايل بتتكرر كل يوم: 8 و9:30 و11 الصبح، و1 و3 و5 و7 و9 بعد الضهر.</li><li><span id="ics">أو <a href="water.ics">ملف تنبيهات الميه</a> للتقويم: 8 تنبيهات في اليوم لمدة سنة.</span> آيفون: افتحي الملف واختاري إضافة الكل. أندرويد: الملف بيتضاف من كمبيوتر، من تقويم جوجل بحساب الموبايل: الإعدادات، وبعدين استيراد وتصدير.</li></ul></details></div>
+<h2 style="margin-top:22px">قبل ما تبدئي: عاملة إيه النهارده؟</h2>
 <div class="row" id="feel">
 <button data-f="ok">تمام</button><button data-f="heel">كعبي بيوجعني</button><button data-f="sore">الوجع أو التورم زاد</button><button data-f="bp">دايخة أو ضغطي عالي</button><button data-f="bad">وقعت أو رجلي اتلوت</button></div>
 <div id="warn" role="status"></div>
-<h2 id="dtitle" style="margin-top:28px"></h2><p id="dnote"></p><p id="prog" role="status"></p>
+<h2 id="dtitle" style="margin-top:26px"></h2><p id="dnote"></p><p id="dmeta" style="font-weight:700"></p><p id="prog" role="status"></p>
 <div id="list"></div>
 <button class="big" id="done"></button>
+<p class="mt">قواعد الأمان وعلامات الخطر في <a href="#more">المزيد</a>.</p>
 </section>
+</div>
 
-<style>
-.safe{background:var(--sun);color:#2a0f1a}.safe .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
-.safe ul{margin:8px 0 0;padding-inline-start:24px}@media(max-width:700px){.safe .cols{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="safe"><h2>الأمان قبل التمرين</h2><div class="cols">
-<div><h3>كل مرة</h3><ul><li>كرسي ثقيل ثابت أو رخامة المطبخ قدامك.</li><li>حذاء ثابت، وأرض ناشفة من غير سجاد بيتحرك.</li><li>حد من البيت قريب في تمارين الاتزان.</li><li>وجع خفيف وبيروح: عادي. وجع حاد: وقفي.</li></ul></div>
-<div><h3>لحد ما تظهر نتيجة الديكسا والدكتور يقول رأيه</h3><ul><li>بلاش نط أو جري.</li><li>بلاش تمارين بطن بتني الضهر.</li><li>بلاش توطية بضهر مدوّر أو لف بعنف. انزلي من الوركين والضهر مفرود.</li><li>بلاش أوزان ثقيلة.</li></ul></div>
-<div><h3>كلمي الدكتور في نفس اليوم</h3><ul><li>مش قادرة تمشي 4 خطوات، أو العظمة نفسها بتوجع بعد وقعة.</li><li>وجع مفاجئ جديد في الضهر أو الورك.</li><li>تنميل أو ضعف جديد في القدم.</li><li>تورم أو وجع أو سخونة في السمانة.</li></ul></div>
-<div><h3>اطلبي الإسعاف 123 في مصر</h3><ul><li>وجع في الصدر أو ضيق نفس شديد.</li><li>إغماء.</li><li>وقعة ومش قادرة تقومي بعدها.</li></ul></div>
+<div class="view" id="v-food" hidden>
+<section>
+<div class="row dn"><button data-go="-1">اللي قبله</button><button data-go="0">النهارده</button><button data-go="1">اللي بعده</button></div>
+<h2 id="fday" style="margin-top:20px"></h2><p>نظام 30 يوم وبيتكرر، وماشي مع اليوم اللي مختاراه. الكميات لشخص واحد.</p>
+<div class="meal" id="meal"></div>
+<p class="msg" id="ftot"></p>
+<div class="box"><h3>كل يوم</h3><ul>
+<li>ميه: 8 لـ10 كوبايات موزعين على اليوم، إلا لو الدكتور محدد لك كمية.</li>
+<li>نوع نشويات واحد في الوجبة: عيش أو رز أو مكرونة أو بطاطس.</li>
+<li>الملح كله أقل من معلقة صغيرة في اليوم، بما فيه ملح العيش والجبنة. يعني في الطبخ حوالي نص معلقة صغيرة.</li>
+<li>الزيت معلقة صغيرة في طبق الخضار المطبوخ، ومعلقة صغيرة في السلطة أو الفطار زي المكتوب. من غير سمنة.</li>
+<li>اللبن قليل الدسم، والزبادي لايت، والقريش قليلة الملح. لو مالحة انقعيها في ميه نص ساعة.</li>
+<li>شاي وقهوة لحد 3 كوبايات. السكر مش محسوب، فقلليه على قد ما تقدري.</li>
+<li>ماتفوتيش وجبة. لو جعانة، زودي خضار أو سلطة.</li>
+</ul></div>
+<details><summary id="shopt">مشتريات الأسبوع ده</summary><ul id="shop"></ul><p class="mt">الكميات تقريبية ولشخص واحد.</p></details>
+<details><summary>الـ30 يوم كلهم</summary><div id="mon"></div></details>
+<details><summary>تجهيزات بتسهّل الأسبوع</summary><ul><li>اسلقي العدس واللوبيا والفاصوليا مرة في الأسبوع وقسميهم في الفريزر.</li><li>تبّلي الفراخ والسمك بليمون وتوم وكمون من غير مكعبات.</li><li>اشوي فراخ زيادة في الغدا، والباقي ينفع ساندوتش العشا.</li><li>اغسلي خضار السلطة كل يومين.</li><li>التونة تتصفّى وتتشطف بالميه قبل الأكل.</li></ul></details>
+<details><summary>لو بتصومي</summary><ul><li>نفس أكل اليوم بيتقسم: الفطار وقت المغرب يبقى وجبة الغدا مع شوربة أو سلطة، وبعدها بساعتين الوجبة اللي بين الغدا والعشا، والسحور يبقى وجبة الفطار مع زبادي.</li><li>الميه: 8 كوبايات بين المغرب والفجر.</li><li>معاد دوا الضغط في الصيام: اسألي الدكتور قبلها.</li><li>التمرين بعد الفطار بساعتين. لو دوختي وإنتِ صايمة، مفيش تمرين.</li></ul></details>
+<p class="mt"><b>قبل ما تبدئي:</b> وري النظام للدكتور مع التحاليل. لو عندك سكر أو مشكلة في الكلى أو البوتاسيوم، الكميات لازم تتغير. لو حسيتي بدوخة أو ضعف، وقفي وكلميه.</p>
+</section>
+<section class="soft"><h2>الأكل ونزول الوزن بالراحة</h2>
+<p>الهدف أول 5% من وزنك، وبعدها 10% لو الدكتور شايف كده. النزول الهادي أحسن للعضم والعضل، فبلاش دايت قاسي أو صيام طويل للتخسيس.</p>
+<div class="g2 mt">
+<div><h3>شكل الطبق</h3><ul><li>نص الطبق خضار، مطبوخ أو سلطة.</li><li>ربع بروتين: فراخ، سمك، بيض، لحمة قليلة الدهن أو بقول.</li><li>ربع نشويات من نوع واحد.</li><li>بروتين في كل وجبة، عشان العضل وإنتِ بتخسي.</li></ul></div>
+<div><h3>بدايل لو الصنف مش موجود</h3><ul><li>الفراخ والسمك والديك الرومي بدايل لبعض. اللحمة الحمرا 3 مرات في الشهر كفاية.</li><li>ربع رغيف بلدي يساوي معلقتين ونص رز أو نص بطاطساية.</li><li>أي خضار مطبوخ بدل أي خضار، وأي فاكهة موسم بنفس الحجم بدل أي فاكهة، من غير عصير.</li><li>بلاش جريب فروت مع أدوية الضغط غير لما تسألي الصيدلي.</li><li>المعلقة هنا معلقة أكل، والكوباية 200 ملي.</li></ul></div>
+<div><h3>عشان الضغط والكوليسترول</h3><ul><li>قللي المخللات، الجبن المالحة، المكعبات والشوربات الجاهزة، واللانشون.</li><li>تبّلي بليمون، توم، كمون وأعشاب بدل الملح.</li><li>ملح "قليل الصوديوم" فيه بوتاسيوم. ماتستخدميهوش مع دوا الضغط غير لما تسألي الدكتور.</li><li>البيض في النظام 5 في الأسبوع. السمك مرتين في الأسبوع، ومرة منهم سردين أو ماكريل.</li><li>مشوي أو مسلوق أو في الفرن، مش مقلي.</li></ul></div>
+<div><h3>عشان العضم والعضل</h3><ul><li>لبن أو زبادي أو قريش 3 مرات في اليوم، وده بيغطي الكالسيوم من الأكل.</li><li>كالسيوم أو فيتامين د حبوب: بعد كلام الدكتور بس.</li><li>لو عندك مشكلة في الكلى، اسألي الدكتور على كمية البروتين الأول.</li></ul></div>
 </div></section>
+</div>
 
-<style>.heel{background:var(--main);color:#fff}.heel ul{margin:8px 0 0;padding-inline-start:24px}.heel div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}@media(max-width:700px){.heel div{grid-template-columns:minmax(0,1fr)}}</style>
-<section class="heel"><h2>الشوكة العظمية واللفافة الأخمصية</h2>
-<p>الشوكة ممكن تبان في الأشعة من غير ما تكون هي سبب الوجع. التركيز هنا على راحة باطن القدم وتقويته.</p>
-<div><ul><li>إطالة السمانة وباطن القدم موجودة مع تمارين كل يوم.</li><li>قبل أول خطوة الصبح: شدي السمانة بالفوطة وإنتِ على السرير.</li><li>ماتمشيش حافية، حتى في البيت.</li></ul>
-<ul><li>حذاء مبطن وثابت من ورا. والفرش الطبي بعد كشف، عشان القوس العالي.</li><li>قسّمي المشي الطويل على مشاوير قصيرة.</li><li>لو في يوم الكعب واجعك، اختاري "كعبي بيوجعني" فوق والتمارين هتتغير.</li></ul></div></section>
+<div class="view" id="v-log" hidden>
+<section><h2>الضغط</h2>
+<form id="bf" class="f"><label>الرقم الكبير<input id="sys" type="number" inputmode="numeric" min="60" max="260" required></label><label>الرقم الصغير<input id="dia" type="number" inputmode="numeric" min="30" max="160" required></label><label>النبض لو باين<input id="pul" type="number" inputmode="numeric" min="30" max="220"></label><button>سجّلي</button></form>
+<p class="msg" id="bmsg" role="status"></p><p id="bavg"></p><div class="lg" id="bl"></div>
+<details><summary>إزاي تقيسي صح</summary><ul><li>اقعدي 5 دقايق الأول، ضهرك مسنود، رجليكي على الأرض، ودراعك على ترابيزة في مستوى القلب.</li><li>من غير شاي أو قهوة أو تمرين قبلها بنص ساعة.</li><li>قيسي مرتين بينهم دقيقة، وسجّلي الاتنين.</li><li>في العادي: يوم أو يومين في الأسبوع كفاية.</li><li>الأسبوع اللي قبل كشف الدكتور: كل يوم، الصبح قبل الدوا والفطار، وبالليل قبل النوم.</li><li>ماتغيريش جرعة الدوا من نفسك على قراءة. وري القراءات للدكتور.</li></ul></details></section>
+<section class="soft"><h2>الوزن مرة في الأسبوع</h2><p>نفس اليوم، الصبح، قبل الفطار. طلوع كيلو أو نزوله من أسبوع لأسبوع ممكن يكون ميه، بصي على الشهر كله.</p>
+<form id="wf" class="f mt"><label>الوزن بالكيلو<input id="kg" type="number" inputmode="decimal" min="35" max="250" step="0.1" required></label><button>سجّلي</button></form>
+<p class="msg" id="wmsg" role="status"></p><div class="lg" id="wl"></div></section>
+<section><h2>قياس كل شهر</h2><p>الميزان لوحده مش كفاية، لأن العضل بيزيد والدهون بتقل. املي اللي تقدري عليه.</p>
+<ul><li>الوسط: المازورة فوق السرة بشوية، من غير شد، بعد ما تطلّعي النفس.</li><li>القيام من الكرسي: كام مرة في 30 ثانية، وحد جنبك. من المستوى 2 بس، ومش لو دايخة أو رجلك واجعاكي.</li></ul>
+<form id="mf" class="f mt"><label>الوسط بالسنتي<input id="waist" type="number" inputmode="decimal" min="40" max="200" step="0.5"></label><label>القيام من الكرسي<input id="reps" type="number" inputmode="numeric" min="0" max="60" step="1"></label><button>سجّلي</button></form>
+<p class="msg" id="mmsg" role="status"></p><div class="lg" id="ml"></div></section>
+<section class="soft"><h2>تحاليل وأشعة</h2><p>اكتبي الرقم زي ما هو في الورقة. الوحدات والمعدل الطبيعي بيختلفوا من معمل لمعمل، فخلّي الورقة معاكي عند الدكتور.</p>
+<form id="lf" class="f mt"><label>التحليل<select id="lk"></select></label><label>الرقم<input id="lv" type="number" inputmode="decimal" step="any" min="-20" max="100000" required></label><label>التاريخ<input id="ld" type="date" required></label><button>سجّلي</button></form>
+<div class="lg mt" id="ll"></div></section>
+<section><h2>ملاحظات</h2><p>أي حاجة تحبي تفتكريها: كلام الدكتور، تغيير في الدوا، معاد الكشف.</p>
+<form id="nf" class="mt"><label for="nx">الملاحظة</label><textarea id="nx" rows="2" maxlength="300" required></textarea><button class="mt">سجّلي</button></form>
+<div class="lg mt" id="nl"></div></section>
+<section class="ask"><h2>ملخص للدكتور</h2><p>بيجمع الضغط والوزن والقياسات والتحاليل والأعراض في نص واحد، تنسخيه أو تبعتيه.</p>
+<div class="row mt"><button id="mk">اعملي الملخص</button><button id="cp" hidden>انسخي</button><button id="sh" hidden>ابعتي</button></div>
+<p class="msg" id="smsg" role="status"></p><textarea id="sum" rows="12" readonly hidden aria-label="نص الملخص"></textarea></section>
+</div>
 
-<style>
-.bar{height:14px;border-radius:7px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;background:var(--sun)}
-.st{padding:20px 0;border-top:2px solid var(--soft);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 20px;align-items:center}
-@media(max-width:700px){.st{grid-template-columns:minmax(0,1fr)}}
-</style>
+<div class="view" id="v-plan" hidden>
+<section><h2>تقدمي</h2>
+<div class="stat"><div><b id="s1"></b>يوم خلص</div><div><b id="s2"></b>المستوى</div><div><b id="s3"></b>يوم فاضل</div></div>
+<div class="mapbox"><div id="map" aria-label="خريطة أيام السنة"></div><small>كل مربع يوم. الأصفر يوم خلصتيه. اضغطي على أي مربع تشوفي تمارينه.</small></div></section>
+<section class="soft"><h2>جدول الأسبوع</h2><ul><li><b>السبت والاتنين والأربع:</b> تقوية الجسم كله.</li><li><b>الحد والخميس:</b> اتزان ومشي.</li><li><b>التلات:</b> حركة خفيفة وكارديو على الكرسي ومشي.</li><li><b>الجمعة:</b> راحة وإطالة.</li><li>إطالة السمانة وباطن القدم مع كل يوم.</li></ul>
+<p class="mt">عايزة تزودي حرق؟ زودي 10 دقايق كارديو على الكرسي أو عجلة ثابتة في أيام التقوية. مش مشي زيادة لو الكعب بيوجع.</p></section>
 <section><h2>خمس مستويات، من مستوى لمستوى</h2>
 <p>المستوى بيبدأ من يوم ما الأخصائي يوافق، مش بالتاريخ. ممكن المستوى 2 يبدأ بدري لو وافق في أول جلسة. بعد كده كل مستوى محتاج أسبوعين على الأقل قبل اللي بعده.</p>
 <div id="stages"></div></section>
+<section class="soft"><h2>الجسم كله، مستوى بمستوى</h2><p>كل يوم تقوية فيه تمرين للرجلين، وتمرين للحوض، وسحب للضهر، وزق للصدر والدراعات، وتمرين للكاحل أو الوسط. العضل والعضم بيستجيبوا للحمل اللي بيزيد بالتدريج، مش لكتر العدد.</p>
+<ul><li><b>المستوى 1:</b> قاعدة أو نايمة أو ساندة: فرد الركبة، رفع الحوض، فتح الركبة، السحب بالأستك، والضغط على الحيطة.</li><li><b>المستوى 2:</b> القيام من الكرسي، الانحناء من الورك، زق الأستك قدام الصدر، وأستك الكاحل.</li><li><b>المستوى 3:</b> رفع الرجل للجنب ولورا، رفع الكعبين، السند على الرخامة، ووزن خفيف فوق الراس.</li><li><b>المستوى 4:</b> السلمة، المشي بوزن، وأوزان بتزيد بعد موافقة الدكتور.</li><li><b>بعد كده:</b> الدب الخفيف بالرجل لتقوية العضم، بس لو الدكتور والأخصائي وافقوا والكاحل والكعب مستريحين.</li></ul></section>
+<section><h2>إمتى أستنى نتيجة</h2><ul><li><b>أول 4 أسابيع:</b> الحركة أسهل والتورم أقل. القوة لسه بتتبني.</li><li><b>من 6 لـ12 أسبوع:</b> القيام والسلم أسهل، والاتزان أثبت.</li><li><b>من 3 لـ6 شهور:</b> نزول حوالي 5% من الوزن لو الأكل ماشي.</li><li><b>سنة:</b> حوالي 10% من الوزن، وجسم أقوى ومشدود أكتر.</li><li><b>العضم:</b> بيتغير ببطء. بيتقاس بالديكسا بعد سنة لسنتين في نفس المركز.</li></ul></section>
+</div>
 
-<style>.band ul{padding-inline-start:24px;margin:8px 0 0}</style>
-<section class="band"><h2>أساتك المقاومة</h2>
-<ul><li>الأساتك بتبدأ من المستوى 2، بعد موافقة الأخصائي.</li><li>ابدئي بأخف واحد عندك. الألوان بتختلف من شركة لشركة، فاعتمدي على إحساس الشد مش اللون.</li><li>المقاومة مناسبة لو آخر عدتين فيهم مجهود، وإنتِ لسه بتتحكمي في الرجوع ببطء ومن غير وجع.</li><li>لو العدد كله بقى سهل أسبوعين ورا بعض، انقلي للأستك اللي بعده وارجعي لـ8 مرات ومجموعة أقل.</li><li>غيّري أستك واحد في المرة. الكاحل غالبًا هيحتاج أستك أخف من الضهر.</li><li>قبل كل مرة، دوّري على أي قطع أو تشقق. ثبتيه في حاجة تقيلة مابتتحركش، وماتشديهوش ناحية وشك.</li></ul></section>
+<div class="view" id="v-more" hidden>
+<section class="safe"><h2>الأمان قبل التمرين</h2><div class="g2">
+<div><h3>كل مرة</h3><ul><li>كرسي ثقيل ثابت أو رخامة المطبخ قدامك.</li><li>حذاء ثابت، وأرض ناشفة من غير سجاد بيتحرك.</li><li>حد من البيت قريب في تمارين الاتزان.</li><li>وجع خفيف وبيروح: عادي. وجع حاد: وقفي.</li><li>ماتكتميش نفسك. طلّعي النفس مع المجهود.</li></ul></div>
+<div><h3>عشان عضمك</h3><ul><li>بلاش نط أو جري غير لما الدكتور والأخصائي يوافقوا الاتنين.</li><li>بلاش تمارين بطن بتني الضهر.</li><li>بلاش توطية بضهر مدوّر أو لف بعنف. انزلي من الوركين والضهر مفرود.</li><li>إزازة الميه كوزن خفيف من المستوى 3. الأوزان الأتقل من المستوى 4 وبعد موافقة الدكتور.</li></ul></div>
+<div><h3>كلمي الدكتور في نفس اليوم</h3><ul><li>مش قادرة تمشي 4 خطوات، أو العظمة نفسها بتوجع بعد وقعة.</li><li>وجع مفاجئ جديد في الضهر أو الورك.</li><li>تنميل أو ضعف جديد في القدم.</li><li>تورم أو وجع أو سخونة في السمانة.</li></ul></div>
+<div><h3>اطلبي الإسعاف 123 في مصر</h3><ul><li>وجع في الصدر أو ضيق نفس شديد.</li><li>إغماء.</li><li>وقعة ومش قادرة تقومي بعدها.</li></ul></div>
+</div></section>
+<section><h2>بعد التمرين: تعب وتورم الكاحل</h2><ul><li>ارفعي رجلك على مخدتين فوق مستوى القلب 15 دقيقة، وحركي القدم لفوق وتحت 20 مرة وهي مرفوعة.</li><li>مساج خفيف زي المسح، من الصوابع ناحية الركبة، 5 دقايق. من غير ضغط على مكان بيوجع.</li><li>كمادة باردة فوق فوطة 10 دقايق لو فيه سخونة أو وجع.</li><li>من غير مساج وكلمي الدكتور لو التورم في رجل واحدة ومعاه وجع أو سخونة أو احمرار في السمانة.</li><li>تورم الرجلين الاتنين ممكن يكون من دوا الضغط. ماتوقفيهوش، واسألي الدكتور.</li></ul>
+<div class="row mt"><a class="btn" href="https://www.youtube.com/watch?v=BRPDp-y0KtA" target="_blank" rel="noopener">فيديو: مساج لتورم الكاحل</a><a class="btn" href="https://www.youtube.com/watch?v=pcbZsp6ysUY" target="_blank" rel="noopener">فيديو: مساج للقدم والكاحل</a></div></section>
+<section class="heel"><h2>الشوكة العظمية واللفافة الأخمصية</h2>
+<p>الشوكة ممكن تبان في الأشعة من غير ما تكون هي سبب الوجع. التركيز هنا على راحة باطن القدم وتقويته.</p>
+<div class="g2"><ul><li>إطالة السمانة وباطن القدم موجودة مع تمارين كل يوم.</li><li>قبل أول خطوة الصبح: شدي السمانة بالفوطة وإنتِ على السرير.</li><li>ماتمشيش حافية، حتى في البيت.</li></ul>
+<ul><li>حذاء مبطن وثابت من ورا. والفرش الطبي بعد كشف، عشان القوس العالي.</li><li>قسّمي المشي الطويل على مشاوير قصيرة.</li><li>لو في يوم الكعب واجعك، اختاري "كعبي بيوجعني" في صفحة النهارده، والمشي هيتبدل بكارديو على الكرسي.</li></ul></div></section>
+<section><h2>أساتك المقاومة</h2>
+<ul><li>أستك الضهر والصدر بيبدأ من المستوى 1 وإنتِ قاعدة. أستك الكاحل من المستوى 2، بعد موافقة الأخصائي.</li><li>ابدئي بأخف واحد عندك. الألوان بتختلف من شركة لشركة، فاعتمدي على إحساس الشد مش اللون.</li><li>المقاومة مناسبة لو آخر عدتين فيهم مجهود، وإنتِ لسه بتتحكمي في الرجوع ببطء ومن غير وجع.</li><li>لو العدد كله بقى سهل أسبوعين ورا بعض، انقلي للأستك اللي بعده وارجعي لـ8 مرات.</li><li>غيّري أستك واحد في المرة. الكاحل غالبًا هيحتاج أستك أخف من الضهر.</li><li>قبل كل مرة، دوّري على أي قطع أو تشقق. ثبتيه في حاجة تقيلة مابتتحركش، وماتشديهوش ناحية وشك.</li></ul></section>
+<section class="soft"><h2>الضغط والتمرين</h2><ul><li>في أول شهر، قيسي الضغط قبل التمرين وإنتِ مرتاحة. لو 180 على 110 أو أكتر، مفيش تمرين النهارده.</li><li>خدي دوا الضغط في معاده. ماتوقفيهوش وماتغيريش الجرعة عشان التمرين.</li><li>ماتكتميش نفسك، وعدّي بصوت عالي. ده بيخليكي تتنفسي.</li><li>قومي من الكرسي أو السرير بالراحة، واستني ثواني قبل ما تمشي.</li><li>اختمي بـ5 دقايق حركة هادية، وماتقفيش مرة واحدة.</li><li>مع نزول الوزن والتمرين الضغط ممكن ينزل. لو بقيتي تدوخي، كلمي الدكتور يراجع الجرعة.</li><li>الهدف مع الوقت 150 دقيقة مشي أو عجلة أو كارديو على الكرسي في الأسبوع.</li></ul></section>
+<section><h2>لو فاتك أيام</h2><ul><li>كام يوم: كملي عادي من تمرين النهارده. ماتعوضيش يومين في يوم.</li><li>أكتر من أسبوعين: ابدئي بمجموعة واحدة وأستك أخف لمدة أسبوع.</li><li>بعد وقعة أو التواء جديد: ماترجعيش غير بعد كلام الدكتور، وغالبًا من مستوى أقل.</li></ul></section>
+<section class="ask"><h2>أسئلة للدكتور والأخصائي</h2><ul><li>محتاجة رباط أو دعامة للكاحل؟ أنهي نوع، وألبسها إمتى؟</li><li>ينفع أبدأ الاتزان وأستك الكاحل من دلوقتي وأنا ساندة؟</li><li>القوس العالي في الرجلين محتاج فحص أعصاب أو فرش طبي؟</li><li>ينفع أبدأ أوزان بالتدريج في المستوى 4؟ وفيه حد أقصى للوزن؟</li><li>في دوا من اللي باخده بيعمل دوخة أو تورم في الرجل أو بيزود خطر الوقوع؟</li><li>الضغط بينزل مع نزول الوزن. أرجع لك إمتى عشان مراجعة الجرعة؟</li><li>ممكن أضيف حركة فيها دبّ خفيف لتقوية العضم، ولا كعبي وكاحلي ما يستحملوش؟</li></ul></section>
+<section class="soft"><h2>لو هتروحي جيم حقيقي</h2>
+<ul><li>بعد نتيجة الديكسا وموافقة الدكتور، ومن المستوى الرابع.</li><li>قولي للمدرب على الكاحل وعلى نتيجة الديكسا.</li><li>مناسب غالبًا مع إشراف: جهاز ضغط الأرجل بوزن خفيف، السحب وإنتِ قاعدة، والعجلة الثابتة.</li><li>لو فيه أخصائي علاج طبيعي في الجيم، اطلبي برنامج تقوية للعضم تحت إشرافه.</li><li>ابعدي عن أجهزة البطن اللي بتني الضهر، أجهزة لف الوسط، والنط.</li></ul></section>
+<section><h2>كل الفيديوهات</h2><p>معظم الفيديوهات بالإنجليزي، فاتفرجي على الحركة، والعدد والشرح العربي خديهم من هنا.</p><div id="lib"></div></section>
+<section class="soft"><h2>الإعدادات والحفظ</h2>
+<div class="row"><label for="start">أول يوم في البرنامج</label><input type="date" id="start"></div>
+<p id="store" class="mt">كل اللي بتسجّليه بيتحفظ على الموبايل والمتصفح ده بس، ومابيتبعتش لأي حد. افتحي التطبيق دايمًا من نفس الموبايل.</p>
+<h3 class="mt">ثبّتي التطبيق على الموبايل</h3>
+<ul><li>أندرويد، كروم: التلات نقط فوق، وبعدين "إضافة إلى الشاشة الرئيسية".</li><li>آيفون، سفاري: زرار المشاركة، وبعدين "إضافة إلى الشاشة الرئيسية".</li><li>بعد التثبيت بيفتح زي أي تطبيق، وبيشتغل من غير نت ما عدا الفيديوهات.</li></ul>
+<button id="inst" class="mt" hidden>ثبّتي التطبيق دلوقتي</button>
+<h3 class="mt">نسخة احتياطية</h3><p>اعملي نسخة مرة في الشهر وابعتيها لنفسك على واتساب. لو الموبايل اتغير أو المتصفح اتمسح، ترجّعي بيها كل حاجة.</p>
+<div class="row mt"><button id="bk">اعملي نسخة</button><button id="bkc" hidden>انسخي الكود</button></div>
+<p class="msg" id="bkm" role="status"></p><textarea id="bkt" rows="4" readonly hidden aria-label="كود النسخة الاحتياطية"></textarea>
+<label for="rst" class="mt" style="display:block">ترجيع نسخة: الصقي الكود هنا</label><textarea id="rst" rows="3"></textarea>
+<button id="rsb" class="mt">رجّعي النسخة</button><p class="msg" id="rmsg" role="status"></p>
+<footer>برنامج عام للمساعدة ومش بديل عن الدكتور أو أخصائي العلاج الطبيعي. كلامهم يمشي على أي حاجة مكتوبة هنا. جدول التقوية والاتزان مسترشد بـ<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9304091" target="_blank" rel="noopener">الإجماع البريطاني للتمارين مع هشاشة العظام، 2022</a>. إصدار 3.</footer></section>
+</div>
+</main>
 
-<style>.ask{background:var(--sun);color:#2a0f1a}.ask ul,.miss ul{padding-inline-start:24px;margin:8px 0 0}</style>
-<section><h2>الضغط والتمرين</h2><ul style="padding-inline-start:24px;margin:8px 0 0"><li>قيسي الضغط قبل التمرين وإنتِ مرتاحة. لو 180 على 110 أو أكتر، مفيش تمرين النهارده.</li><li>خدي دوا الضغط في معاده. ماتوقفيهوش وماتغيريش الجرعة عشان التمرين.</li><li>ماتكتميش نفسك، وعدّي بصوت عالي. ده بيخليكي تتنفسي.</li><li>قومي من الكرسي أو السرير بالراحة، واستني ثواني قبل ما تمشي.</li><li>اختمي بـ5 دقايق حركة هادية، وماتقفيش مرة واحدة.</li><li>الهدف مع الوقت 150 دقيقة مشي أو عجلة في الأسبوع. في المستوى 5 زودي 15 دقيقة في يومين تانيين لو كعبك مستريح.</li></ul></section>
-<section class="miss"><h2>لو فاتك أيام</h2><ul><li>كام يوم: كملي عادي من تمرين النهارده. ماتعوضيش يومين في يوم.</li><li>أكتر من أسبوعين: ابدئي بمجموعة واحدة وأستك أخف لمدة أسبوع.</li><li>بعد وقعة أو التواء جديد: ماترجعيش غير بعد كلام الدكتور، وغالبًا من مستوى أقل.</li></ul></section>
-<section class="ask"><h2>أسئلة للدكتور والأخصائي</h2><ul><li>محتاجة رباط أو دعامة للكاحل؟ أنهي نوع، وألبسها إمتى؟</li><li>ينفع أبدأ الاتزان والأستك من دلوقتي وأنا ساندة؟</li><li>القوس العالي في الرجلين محتاج فحص أعصاب أو فرش طبي؟</li><li>نتيجة الديكسا بتغيّر إيه في التمارين؟ ومحتاجة تحليل فيتامين د؟</li><li>في دوا من اللي باخده بيعمل دوخة أو بيزود خطر الوقوع؟</li><li>ممكن أضيف حركة فيها دبّ خفيف لتقوية العضم، ولا كعبي وكاحلي ما يستحملوش؟</li></ul></section>
-
-<style>.gym{background:var(--soft)}.gym ul{padding-inline-start:24px;margin:8px 0 0}</style>
-<section class="gym"><h2>لو هتروحي جيم حقيقي</h2>
-<ul><li>بعد نتيجة الديكسا وموافقة الدكتور، ومن المستوى الرابع.</li><li>قولي للمدرب على الكاحل وعلى نتيجة الديكسا.</li><li>مناسب غالبًا مع إشراف: جهاز ضغط الأرجل بوزن خفيف، السحب وإنتِ قاعدة، والعجلة الثابتة.</li><li>ابعدي عن أجهزة البطن اللي بتني الضهر، أجهزة لف الوسط، والنط.</li></ul></section>
-
-<style>
-#lib{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}#lib a{color:var(--link);padding:12px 0;border-bottom:2px solid var(--soft);font-weight:700}
-@media(max-width:700px){#lib{grid-template-columns:minmax(0,1fr)}}
-input{font:inherit;min-height:50px;padding:6px 12px;border:2px solid var(--link);border-radius:12px;background:var(--bg);color:var(--ink)}
-footer{font-size:16px;margin-top:28px}
-</style>
-<section><h2>كل الفيديوهات</h2><p>معظم الفيديوهات بالإنجليزي، فاتفرجي على الحركة، والعدد والشرح العربي خديهم من هنا.</p><div id="lib"></div>
-<h2 style="margin-top:32px">تاريخ البداية</h2><div class="row"><label for="start">أول يوم في البرنامج</label><input type="date" id="start"></div>
-<p id="store" style="margin-top:10px">العلامات بتتحفظ على الجهاز والمتصفح ده بس. افتحي الموقع دايمًا من نفس الموبايل.</p>
-<footer>برنامج عام للمساعدة ومش بديل عن الدكتور أو أخصائي العلاج الطبيعي. كلامهم يمشي على أي حاجة مكتوبة هنا. جدول التقوية والاتزان مسترشد بـ<a style="color:var(--link)" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9304091" target="_blank" rel="noopener">الإجماع البريطاني للتمارين مع هشاشة العظام، 2022</a>.</footer></section>
+<nav class="tabs" aria-label="أقسام التطبيق">
+<a href="#today"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>النهارده</a>
+<a href="#food"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M9 7c0-2 2-2 2-4M14 7c0-2 2-2 2-4"/></svg>الأكل</a>
+<a href="#log"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg>قياساتي</a>
+<a href="#plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-6M12 20V9M19 20V4"/></svg>تقدمي</a>
+<a href="#more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>المزيد</a>
+</nav>
 
 <script>
 {
-const $=i=>document.getElementById(i), ar=n=>n.toLocaleString('ar-EG');
-// نوع الجرعة: m حركة، s تقوية، h ثبات بالثواني، t إطالة، w مشي
+const $=i=>document.getElementById(i),LOC='ar-EG-u-nu-latn',ar=n=>n.toLocaleString(LOC,{useGrouping:false,maximumFractionDigits:2}),has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+// المجموعات العضلية
+const G={leg:'الرجلين',hip:'الحوض',back:'الضهر',chest:'الصدر والدراعات',core:'الوسط',ankle:'الكاحل والقدم',bal:'الاتزان',cardio:'القلب والنفس',flex:'الإطالة'};
+// التمرين: الاسم، نوع الجرعة، الفيديو، المجموعة. النوع: m حركة، s تقوية، h ثبات بالثواني، t إطالة، w مشي، k كارديو على الكرسي
 const EX={
-pumps:['تحريك القدم لفوق وتحت','m','s1uDFu_236k'],
-abc:['رسم الحروف بالقدم','m','paZ6T7EbmqM'],
-towel:['شد السمانة بالفوطة','t','0YPe1-ml4NE'],
-sole:['إطالة باطن القدم','t','FtbKGWfQVCk'],
-short:['تقوية قوس القدم','m','Y6jYkTGRfBY'],
-seatheel:['رفع الكعب والمشط من على الكرسي','m','ohvR3shCV90'],
-ever:['زق القدم لبره بالأستك','s','xfrncpP5ONQ'],
-four:['الأستك في 4 اتجاهات','s','bSgoNvcZGG4'],
-shift:['نقل الوزن بين الرجلين','h','BpFvOf9fcok'],
-tandem:['قدم قدام قدم','h','ra7tzlPxnsQ'],
-single:['الوقوف على رجل واحدة','h','R4UlDCakzMA'],
-heel:['رفع الكعبين وإنتِ واقفة','s','1G3YkszbWnI'],
-sit:['القيام والقعود من الكرسي','s','y6NUWq_AEvI'],
-hip:['رفع الرجل للجنب','s','od75a9AWO2g'],
-wall:['الضغط على الحيطة','s','jAUeJV4TCus'],
-rowx:['السحب بالأستك وإنتِ قاعدة','s','aSv45T0FZ3I'],
-pull:['فتح الأستك قدام الصدر','s','Qc34AEjOmek'],
-walk:['المشي','w',null]};
+pumps:['تحريك القدم لفوق وتحت','m','s1uDFu_236k','ankle'],
+abc:['رسم الحروف بالقدم','m','paZ6T7EbmqM','ankle'],
+towel:['شد السمانة بالفوطة','t','0YPe1-ml4NE','flex'],
+sole:['إطالة باطن القدم','t','FtbKGWfQVCk','flex'],
+short:['تقوية قوس القدم','m','Y6jYkTGRfBY','ankle'],
+seatheel:['رفع الكعب والمشط من على الكرسي','m','ohvR3shCV90','ankle'],
+ever:['زق القدم لبره بالأستك','s','xfrncpP5ONQ','ankle'],
+four:['الأستك في 4 اتجاهات','s','bSgoNvcZGG4','ankle'],
+shift:['نقل الوزن بين الرجلين','h','BpFvOf9fcok','bal'],
+tandem:['قدم قدام قدم','h','ra7tzlPxnsQ','bal'],
+single:['الوقوف على رجل واحدة','h','R4UlDCakzMA','bal'],
+heel:['رفع الكعبين وإنتِ واقفة','s','1G3YkszbWnI','ankle'],
+sit:['القيام والقعود من الكرسي','s','y6NUWq_AEvI','leg'],
+kneex:['فرد الركبة وإنتِ قاعدة','s','VuJZ6dqMf8M','leg'],
+step:['طلوع ونزول سلمة واطية','s','rHCT8vYgImQ','leg'],
+bridge:['رفع الحوض وإنتِ نايمة','s','CPb8yRUxWBQ','hip'],
+clam:['فتح الركبة وإنتِ نايمة على جنبك','s','1MXMet_aNSM','hip'],
+hinge:['الانحناء من الورك','s','9Qwob4CWalw','hip'],
+hip:['رفع الرجل للجنب','s','zYCLfFC77hI','hip'],
+hipx:['رفع الرجل لورا','s','cN37beUR2dg','hip'],
+rowx:['السحب بالأستك وإنتِ قاعدة','s','aSv45T0FZ3I','back'],
+pull:['فتح الأستك قدام الصدر','s','Qc34AEjOmek','back'],
+wall:['الضغط على الحيطة','s','jAUeJV4TCus','chest'],
+chestp:['زق الأستك قدام الصدر','s','BC5b_K1ZkLU','chest'],
+ohp:['رفع الوزن فوق الراس وإنتِ قاعدة','s','YysOrM4-QZs','chest'],
+march:['المشي في المكان وإنتِ قاعدة','m','0qdlxCdPJpQ','core'],
+cplank:['السند على الرخامة والجسم مفرود','h','s42Km3PWHKA','core'],
+carry:['المشي بوزن في الإيدين','h','sZ6kHty9k1g','core'],
+chair:['كارديو على الكرسي','k','f-V31VugkHw','cardio'],
+walk:['المشي','w',null,'cardio']};
+const UNI=new Set(['kneex','clam','hip','hipx','ever','step']),SIDE=new Set(['tandem','single']);
+// الحمل حسب المستوى (رقم المستوى يبدأ من صفر)
+const band='أستك يخلي آخر عدتين فيهم مجهود.',up=' وزودي نص لكيلو لما الـ12 مرة تبقى سهلة أسبوعين.';
+const LOAD=(id,i)=>({
+kneex:i?'اثبتي 5 ثواني والركبة مفرودة. أستك خفيف حوالين الكاحلين لو الأخصائي وافق.':'وزن رجلك بس.',
+bridge:i?'اثبتي 3 ثواني فوق.':'وزن جسمك بس.',
+clam:i?'أستك خفيف فوق الركبتين.':'من غير أستك.',
+rowx:i?band:'أخف أستك عندك.',pull:i?band:'أخف أستك عندك.',chestp:band,
+wall:i<3?'كل ما تبعدي رجليكي عن الحيطة، التمرين يتقل.':'انقلي لرخامة المطبخ: إيديكي على حرفها وجسمك مايل.',
+sit:i<3?'وزن جسمك. قللي السند بإيديكي بالتدريج.':'ابدئي بكيلو حاضناه على صدرك،'+up,
+hinge:i<3?'من غير وزن. اتعلمي الحركة الأول.':'كيلو في كل إيد وقريب من رجلك،'+up,
+step:'من غير وزن. إيدك على الدرابزين دايمًا.',
+hip:i<3?'وزن رجلك بس.':'أستك خفيف فوق الركبة لو الأخصائي وافق.',
+hipx:i<3?'وزن رجلك بس.':'أستك خفيف فوق الركبة لو الأخصائي وافق.',
+ohp:'ابدئي بإزازة ميه نص لتر في كل إيد. زودي لكيلو لما الـ12 مرة تبقى سهلة أسبوعين.',
+carry:'ابدئي بإزازة ميه لتر ونص في كل إيد. زودي نص كيلو لما الوقت يبقى سهل أسبوعين.'}[id]||'');
 // التفاصيل: الأدوات، الخطوات، خدي بالك، بيفيد في إيه
-const DT={"pumps": ["كرسي أو سرير", "اقعدي وضهرك مسنود ومدّي رجلك.|شدي مشط القدم ناحيتك واثبتي ثانيتين.|نزلي المشط لتحت بهدوء واثبتي ثانيتين. دي عدة واحدة.", "ماتستعجليش، والركبة ماتتحركش.", "باطن الساق ومفصل الكاحل"],
-"abc": ["كرسي", "اقعدي وارفعي القدم عن الأرض شوية.|تخيلي إن صباعك الكبير قلم وارسمي حرف في الهوا.|كل حرف عدة واحدة. ارتاحي وكملي بالرجل التانية.", "الحركة من الكاحل مش من الركبة. صغّري الحرف لو في وجع.", "حركة الكاحل في كل الاتجاهات"],
-"towel": ["فوطة طويلة", "اقعدي على السرير وضهرك مفرود ورجلك ممدودة.|لفي الفوطة حوالين مشط القدم.|اسحبي ناحيتك لحد ما تحسي بشد مريح، واثبتي وإنتِ بتتنفسي.|سيبي بالراحة وكرري.", "ماتوطيش بضهرك عشان توصلي. طوّلي الفوطة بدل كده.", "السمانة وورا الكعب"],
-"sole": ["كرسي", "اقعدي وحطي القدم على الركبة التانية.|امسكي صوابع رجلك وشديها لفوق ناحية الساق.|اثبتي لما تحسي بشد في باطن القدم، وبعدين سيبي.", "شد مش وجع. لو رفع الرجل صعب أو بيوجع الورك، اعملي شد الفوطة بداله.", "باطن القدم واللفافة"],
-"short": ["كرسي", "اقعدي والقدم كلها على الأرض.|اسحبي مشط القدم ناحية الكعب كأنك بتقصّري القدم.|اثبتي 5 ثواني، وبعدين سيبي. دي عدة واحدة.", "الصوابع تفضل مفرودة ومش ماسكة في الأرض.", "العضلات الصغيرة في باطن القدم"],
-"seatheel": ["كرسي ثابت", "اقعدي والقدمين على الأرض تحت الركبتين.|ارفعي الكعبين واثبتي ثانيتين ونزلي.|ارفعي المشطين واثبتي ثانيتين ونزلي. الاتنين مع بعض عدة واحدة.", "ماتميليش القدم على حرفها الخارجي.", "السمانة وقدام الساق"],
-"ever": ["أستك خفيف وكرسي", "اقعدي ورجلك ممدودة، والأستك حوالين مشط القدم ومتثبت من الناحية التانية.|حركي مشط القدم لبره على عدتين.|اثبتي ثانية، وارجعي على 3 عدات.|خلصي العدد وبدّلي الرجل.", "الركبة والورك ثابتين. لو مش قادرة ترجعي ببطء، الأستك تقيل.", "عضلات بره الساق اللي بتمنع الالتواء"],
-"four": ["أستك خفيف وكرسي", "اقعدي ورجلك ممدودة، والأستك متثبت كويس.|اعملي العدد كله في اتجاه واحد: المشط لتحت.|غيّري مكان الأستك وكرري لفوق، وبعدين لبره، وبعدين لجوه.|العدد المكتوب لكل اتجاه.", "ارجعي ببطء وماتسيبيش الأستك يشدك.", "كل العضلات حوالين الكاحل"],
-"shift": ["رخامة المطبخ", "اقفي وإيديكي على الرخامة والقدمين بعرض الحوض.|انقلي وزنك على رجل من غير ما ترفعي التانية، واثبتي ثانيتين.|انقلي على الرجل التانية، وكملي لحد ما الوقت يخلص.", "حملي على الرجل المصابة بالتدريج، وماتميليش من وسطك.", "الاتزان وثقة الرجل في الوزن"],
-"tandem": ["رخامة المطبخ", "اقفي وإيديكي على الرخامة.|حطي كعب رجل قدام صوابع التانية على خط واحد.|بصي قدامك واثبتي الوقت المكتوب، وبعدين بدّلي مين قدام.", "ماتبصيش لرجلك. لو صعبة، سيبي مسافة بين القدمين.", "الاتزان وثبات الكاحل"],
-"single": ["رخامة المطبخ", "اقفي وامسكي بإيديكي الاتنين.|ارفعي رجل سنة صغيرة عن الأرض.|اثبتي على قد ما تقدري لحد الوقت المكتوب، نزلي وبدّلي.", "ماتسيبيش الرخامة إلا لما الأخصائي يقول. نزلي رجلك أول ما تتهزي.", "الاتزان ومنع الالتواء"],
-"heel": ["رخامة المطبخ", "اقفي وامسكي الرخامة والقدمين بعرض الحوض.|ارفعي الكعبين الاتنين على عدتين.|اثبتي ثانية، وانزلي على 3 عدات.", "الوزن على الصباع الكبير مش على حرف القدم. وقفي لو الكعب وجعك.", "السمانة ودعم القدم"],
-"sit": ["كرسي ثابت لازق في الحيطة", "اقعدي على طرف الكرسي والقدمين ورا الركبتين شوية.|ميلي لقدام من الوركين والضهر مفرود.|زقي الأرض وقومي. استخدمي إيديكي لو محتاجة.|اقعدي على 3 عدات. دي عدة واحدة.", "ماترميش نفسك على الكرسي، والركبتين مايدخلوش لجوه.", "الفخذ والمؤخرة، وعضم الورك"],
-"hip": ["كرسي ثقيل أو رخامة", "اقفي وامسكي السند.|ارفعي رجل للجنب شوية وصوابعها لقدام.|اثبتي ثانية وانزلي ببطء.|خلصي العدد وبدّلي الرجل.", "الجسم مايميلش. الرفعة الصغيرة الصح أحسن من العالية.", "جنب الورك، وده بيثبّت المشي"],
-"wall": ["حيطة فاضية", "اقفي على بعد دراع من الحيطة وإيديكي عليها في مستوى الصدر.|اتني الكوعين وقربي على 3 عدات.|زقي وارجعي وإنتِ بتطلّعي النفس.", "الجسم خط واحد من الراس للكعب، والوسط مايقعش.", "الصدر والدراعات وعضم الرسغ"],
-"rowx": ["أستك وكرسي", "اقعدي والأستك متثبت في حاجة ثابتة قدامك.|اسحبي ناحية وسطك والكوعين جنبك.|ضمي لوحين الكتف ثانيتين، وارجعي ببطء.", "الكتاف ماترتفعش ناحية الودن، والضهر مايرجعش لورا.", "أعلى الضهر وفرد القامة"],
-"pull": ["أستك خفيف", "اقعدي أو اقفي وامسكي الأستك قدام صدرك.|افتحي دراعاتك للجنب لحد ما الأستك يقرب من صدرك.|ضمي لوحين الكتف ثانيتين، وارجعي ببطء.", "ماترجعيش راسك لورا، وماتكتميش نفسك.", "الضهر والكتاف وفرد القامة"],
-"walk": ["حذاء مبطن ثابت", "ابدئي دقيقتين ببطء.|زودي لسرعة تقدري تتكلمي معاها.|اختمي بدقيقتين ببطء.", "لو الكعب أو الكاحل وجعك، وقفي وقسّمي الوقت على مرتين. العجلة الثابتة بديل كويس.", "القلب والعضم والنفسية"]};
-// كل مرحلة: الاسم، أول يوم، شرط الفتح، تمارين التقوية، الاتزان، الحركة، دقايق المشي (من، إلى)
+const DT={
+pumps:["كرسي أو سرير","اقعدي وضهرك مسنود ومدّي رجلك.|شدي مشط القدم ناحيتك واثبتي ثانيتين.|نزلي المشط لتحت بهدوء واثبتي ثانيتين. دي عدة واحدة.","ماتستعجليش، والركبة ماتتحركش.","باطن الساق ومفصل الكاحل"],
+abc:["كرسي","اقعدي وارفعي القدم عن الأرض شوية.|تخيلي إن صباعك الكبير قلم وارسمي حرف في الهوا.|كل حرف عدة واحدة. ارتاحي وكملي بالرجل التانية.","الحركة من الكاحل مش من الركبة. صغّري الحرف لو في وجع.","حركة الكاحل في كل الاتجاهات"],
+towel:["فوطة طويلة","اقعدي على السرير وضهرك مفرود ورجلك ممدودة.|لفي الفوطة حوالين مشط القدم.|اسحبي ناحيتك لحد ما تحسي بشد مريح، واثبتي وإنتِ بتتنفسي.|سيبي بالراحة وكرري.","ماتوطيش بضهرك عشان توصلي. طوّلي الفوطة بدل كده.","السمانة وورا الكعب"],
+sole:["كرسي","اقعدي وحطي القدم على الركبة التانية.|امسكي صوابع رجلك وشديها لفوق ناحية الساق.|اثبتي لما تحسي بشد في باطن القدم، وبعدين سيبي.","شد مش وجع. لو رفع الرجل صعب أو بيوجع الورك، اعملي شد الفوطة بداله.","باطن القدم واللفافة"],
+short:["كرسي","اقعدي والقدم كلها على الأرض.|اسحبي مشط القدم ناحية الكعب كأنك بتقصّري القدم.|اثبتي 5 ثواني، وبعدين سيبي. دي عدة واحدة.","الصوابع تفضل مفرودة ومش ماسكة في الأرض.","العضلات الصغيرة في باطن القدم"],
+seatheel:["كرسي ثابت","اقعدي والقدمين على الأرض تحت الركبتين.|ارفعي الكعبين واثبتي ثانيتين ونزلي.|ارفعي المشطين واثبتي ثانيتين ونزلي. الاتنين مع بعض عدة واحدة.","ماتميليش القدم على حرفها الخارجي.","السمانة وقدام الساق"],
+ever:["أستك خفيف وكرسي","اقعدي ورجلك ممدودة، والأستك حوالين مشط القدم ومتثبت من الناحية التانية.|حركي مشط القدم لبره على عدتين.|اثبتي ثانية، وارجعي على 3 عدات.|خلصي العدد وبدّلي الرجل.","الركبة والورك ثابتين. لو مش قادرة ترجعي ببطء، الأستك تقيل.","عضلات بره الساق اللي بتمنع الالتواء"],
+four:["أستك خفيف وكرسي","اقعدي ورجلك ممدودة، والأستك متثبت كويس.|اعملي العدد كله في اتجاه واحد: المشط لتحت.|غيّري مكان الأستك وكرري لفوق، وبعدين لبره، وبعدين لجوه.|العدد المكتوب لكل اتجاه.","ارجعي ببطء وماتسيبيش الأستك يشدك.","كل العضلات حوالين الكاحل"],
+shift:["رخامة المطبخ","اقفي وإيديكي على الرخامة والقدمين بعرض الحوض.|انقلي وزنك على رجل من غير ما ترفعي التانية، واثبتي ثانيتين.|انقلي على الرجل التانية، وكملي لحد ما الوقت يخلص.","حملي على الرجل المصابة بالتدريج، وماتميليش من وسطك.","الاتزان وثقة الرجل في الوزن"],
+tandem:["رخامة المطبخ","اقفي وإيديكي على الرخامة.|حطي كعب رجل قدام صوابع التانية على خط واحد.|بصي قدامك واثبتي الوقت المكتوب، وبعدين بدّلي مين قدام.","ماتبصيش لرجلك. لو صعبة، سيبي مسافة بين القدمين.","الاتزان وثبات الكاحل"],
+single:["رخامة المطبخ","اقفي وامسكي بإيديكي الاتنين.|ارفعي رجل سنة صغيرة عن الأرض.|اثبتي على قد ما تقدري لحد الوقت المكتوب، نزلي وبدّلي.","ماتسيبيش الرخامة إلا لما الأخصائي يقول. نزلي رجلك أول ما تتهزي.","الاتزان ومنع الالتواء"],
+heel:["رخامة المطبخ","اقفي وامسكي الرخامة والقدمين بعرض الحوض.|ارفعي الكعبين الاتنين على عدتين.|اثبتي ثانية، وانزلي على 3 عدات.","الوزن على الصباع الكبير مش على حرف القدم. وقفي لو الكعب وجعك.","السمانة ودعم القدم"],
+sit:["كرسي ثابت لازق في الحيطة","اقعدي على طرف الكرسي والقدمين ورا الركبتين شوية.|ميلي لقدام من الوركين والضهر مفرود.|زقي الأرض وقومي. استخدمي إيديكي لو محتاجة.|اقعدي على 3 عدات. دي عدة واحدة.","ماترميش نفسك على الكرسي، والركبتين مايدخلوش لجوه.","الفخذ والمؤخرة، وعضم الورك"],
+kneex:["كرسي ثابت","اقعدي وضهرك مسنود والقدمين على الأرض.|افردي ركبة واحدة لحد ما الرجل تبقى مستقيمة.|شدي عضلة الفخذ واثبتي ثانيتين، وانزلي على 3 عدات.|خلصي العدد وبدّلي الرجل.","ماترميش الرجل وهي نازلة. لو الركبة بتوجع، افردي لحد قبل الوجع.","قدام الفخذ، وده بيسهّل القيام وطلوع السلم"],
+step:["أول سلمة واطية بدرابزين","امسكي الدرابزين واقفي قدام السلمة.|حطي القدم كلها على السلمة واطلعي بيها.|حطي القدم التانية جنبها، وانزلي ببطء بنفس الرجل اللي طلعت آخر واحدة.|خلصي العدد وبدّلي الرجل اللي بتبدأ.","حد جنبك، وحذاء ثابت. وقفي لو الكاحل بيتهز أو الكعب بيوجع.","الحوض والفخذ، وبيقوي طلوع السلم"],
+bridge:["سرير أو مرتبة ثابتة","نامي على ضهرك والركبتين متنيين والقدمين على السرير بعرض الحوض.|شدي المؤخرة وارفعي الحوض لحد ما الجسم يبقى خط واحد من الكتف للركبة.|اثبتي ثانيتين وإنتِ بتتنفسي، وانزلي على 3 عدات.","ماتقوسيش ضهرك وماتكتميش نفسك. بعد ما تخلصي اقعدي دقيقة قبل ما تقفي.","المؤخرة وورا الفخذ وعضم الورك"],
+clam:["سرير أو مرتبة ثابتة","نامي على جنبك والركبتين متنيين قدامك والقدمين فوق بعض.|القدمين لازقين في بعض، وافتحي الركبة اللي فوق زي الصدفة.|اثبتي ثانيتين وانزلي ببطء.|خلصي العدد واقلبي على الجنب التاني.","الحوض مايلفش لورا. الفتحة الصغيرة الصح أحسن.","جنب الورك، وده بيثبّت المشي ويحمي الكاحل"],
+hinge:["عصاية مقشة، وحيطة أو رخامة قريبة","اقفي والقدمين بعرض الحوض والركب متنية سنة.|حطي العصاية على ضهرك تلمس راسك وأعلى ضهرك والعجز.|رجّعي وركك لورا كأنك بتقفلي باب بيه، والضهر مفرود.|وقفي أول ما تحسي بشد ورا الفخذ، وارجعي بشد المؤخرة.","العصاية تفضل لامسة الـ3 نقط. لو ضهرك اتدوّر، انزلي أقل. ماتشديهاش بقوة لو كتفك بيوجع.","الحوض والضهر، وبيعلمك توطي بأمان"],
+hip:["كرسي ثقيل أو رخامة","اقفي وامسكي السند.|ارفعي رجل للجنب شوية وصوابعها لقدام.|اثبتي ثانية وانزلي ببطء.|خلصي العدد وبدّلي الرجل.","الجسم مايميلش. الرفعة الصغيرة الصح أحسن من العالية.","جنب الورك، وده بيثبّت المشي"],
+hipx:["كرسي ثقيل أو رخامة","اقفي وامسكي السند بإيديكي الاتنين.|رجّعي رجل لورا شوية والركبة مفرودة.|اثبتي ثانية وشدي المؤخرة، وارجعي ببطء.|خلصي العدد وبدّلي الرجل.","الضهر مايتقوسش والجسم مايميلش لقدام.","المؤخرة وعضم الورك"],
+rowx:["أستك وكرسي","اقعدي والأستك متثبت في حاجة ثابتة قدامك.|اسحبي ناحية وسطك والكوعين جنبك.|ضمي لوحين الكتف ثانيتين، وارجعي ببطء.","الكتاف ماترتفعش ناحية الودن، والضهر مايرجعش لورا.","أعلى الضهر وفرد القامة"],
+pull:["أستك خفيف","اقعدي أو اقفي وامسكي الأستك قدام صدرك.|افتحي دراعاتك للجنب لحد ما الأستك يقرب من صدرك.|ضمي لوحين الكتف ثانيتين، وارجعي ببطء.","ماترجعيش راسك لورا، وماتكتميش نفسك.","الضهر والكتاف وفرد القامة"],
+wall:["حيطة فاضية","اقفي على بعد دراع من الحيطة وإيديكي عليها في مستوى الصدر.|اتني الكوعين وقربي على 3 عدات.|زقي وارجعي وإنتِ بتطلّعي النفس.","الجسم خط واحد من الراس للكعب، والوسط مايقعش.","الصدر والدراعات وعضم الرسغ"],
+chestp:["أستك وكرسي ثابت","اقعدي والأستك ورا ضهرك تحت الكتاف، وامسكي طرفينه جنب صدرك.|زقي الإيدين لقدام لحد ما الدراعين يتفردوا، وإنتِ بتطلّعي النفس.|ارجعي ببطء على 3 عدات.","الكتاف نازلة بعيد عن الودن، والضهر لازق في الكرسي.","الصدر وقدام الكتف وورا الدراع"],
+ohp:["إزازتين ميه نص لتر وكرسي بضهر","اقعدي وضهرك مسنود، وإزازة في كل إيد جنب الكتف.|ارفعي الإيدين لفوق لحد قبل ما الكوع يتفرد خالص، وإنتِ بتطلّعي النفس.|انزلي ببطء على 3 عدات لحد مستوى الكتف.","ماتقوسيش ضهرك وماتكتميش نفسك. لو الكتف بيوجع، ارفعي لحد مستوى العين بس.","الكتاف والدراعات وفرد القامة"],
+march:["كرسي ثابت","اقعدي على نص الكرسي وضهرك مفرود ومش مسنود.|ارفعي ركبة لفوق شوية ونزليها، وبعدين التانية.|الرفعتين مع بعض عدة واحدة.","ماترجعيش بضهرك لورا وإنتِ بترفعي. امسكي جنب الكرسي لو محتاجة.","عضلات الوسط وقدام الورك"],
+cplank:["رخامة المطبخ","حطي ساعديكي أو إيديكي على حرف الرخامة.|رجّعي رجليكي لورا لحد ما جسمك يبقى خط مايل مستقيم.|شدي بطنك ومؤخرتك واثبتي الوقت المكتوب وإنتِ بتتنفسي عادي.","الوسط مايقعش ومايرتفعش. وقفي لو الضهر بيوجع.","عضلات الوسط والضهر من غير تني الضهر"],
+carry:["إزازتين ميه أو شنطتين بوزن متساوي، ورخامة جنبك","اقفي مفرودة وامسكي وزن في كل إيد جنب جسمك.|امشي ببطء جنب الرخامة رايح جاي الوقت المكتوب.|نزلي الوزن بتني الركبتين والضهر مفرود، وارتاحي دقيقة.","خطوات قصيرة وعينك قدام. وقفي لو الكاحل بيتهز أو الكعب بيوجع.","القبضة والوسط والضهر، وشيل الحاجة في الحياة العادية"],
+chair:["كرسي ثابت من غير عجل","اقعدي على نص الكرسي وضهرك مفرود.|امشي في مكانك وإنتِ قاعدة وحركي دراعاتك دقيقتين.|بدّلي كل دقيقة: فرد رجل لقدام، فتح الرجلين للجنب، ملاكمة خفيفة بالدراعات.|آخر دقيقتين هدّي الحركة.","السرعة اللي تقدري تتكلمي معاها. لو دوختي، وقفي وخدي نفسك.","القلب والنفس والحرق، من غير حمل على الكعب"],
+walk:["حذاء مبطن ثابت","ابدئي دقيقتين ببطء.|زودي لسرعة تقدري تتكلمي معاها.|اختمي بدقيقتين ببطء.","لو الكعب أو الكاحل وجعك، وقفي وقسّمي الوقت على مرتين. العجلة الثابتة بديل كويس.","القلب والعضم والنفسية"]};
+// كل مستوى: الاسم، أول يوم معتاد، شرط الفتح، أيام التقوية (قايمة أو 3 قوايم بالدور)، يوم الاتزان، يوم الحركة، دقايق المشي (من، إلى)
+const L4=[['sit','step','hip','rowx','wall','heel'],['sit','hinge','hipx','pull','chestp','four'],['step','hinge','hip','rowx','ohp','carry']];
 const ST=[
-['بداية هادية',1,'مفتوحة من البداية. كلها وإنتِ قاعدة.',['pumps','abc','seatheel','towel'],['pumps','short','towel','sole'],['pumps','abc','towel','sole'],[5,10]],
-['أول تقوية',29,'التورم قل، والمشي مريح، والأخصائي وافق على الأستك والوقوف.',['ever','seatheel','sit','rowx'],['shift','tandem','short'],['shift','pumps','towel','sole'],[10,15]],
-['ثبات واتزان',85,'الأستك من غير وجع، والوقوف قدم قدام قدم ثابت مع السند.',['four','heel','sit','hip','rowx'],['shift','tandem','single'],['tandem','short','towel','sole'],[15,20]],
-['جيم البيت',169,'نتيجة الديكسا ظهرت، والدكتور شافها ووافق على زيادة التقوية.',[['sit','heel','four','wall','rowx'],['sit','hip','four','wall','pull'],['heel','hip','ever','rowx','pull']],['tandem','single','short'],['single','short','towel','sole'],[25,35]],
-['محافظة طول العمر',267,'المستوى الرابع ماشي من غير وجع أو وقوع، والأخصائي راجع البرنامج.',[['sit','heel','four','wall','rowx'],['sit','hip','four','wall','pull'],['heel','hip','ever','rowx','pull']],['tandem','single','shift'],['single','short','towel','sole'],[35,40]]];
-let S={start:null,done:{},feel:{},open:{},ex:{}}, mem=true;
-try{const r=JSON.parse(localStorage.getItem('ankle-year')||'null');if(r)S={...S,...r}}catch(e){mem=false}
-const save=()=>{try{localStorage.setItem('ankle-year',JSON.stringify(S))}catch(e){$('store').textContent='المتصفح ده مش بيحفظ العلامات. افتحي الموقع من متصفح عادي مش خفي.'}};
+['بداية هادية للجسم كله',1,'مفتوحة من البداية. تقوية للجسم كله وإنتِ قاعدة أو نايمة أو ساندة، من غير حمل زيادة على الكاحل.',['kneex','bridge','clam','rowx','wall','march'],['pumps','short','seatheel','chair'],['pumps','abc','chair'],[5,10]],
+['أول تقوية واقفة',29,'التورم قل، والمشي مريح، والأخصائي وافق على الوقوف وأستك الكاحل.',[['sit','hinge','rowx','wall','ever','bridge'],['sit','clam','pull','chestp','seatheel','march'],['hinge','kneex','rowx','wall','ever','bridge']],['shift','tandem','short','march'],['shift','pumps','chair'],[10,20]],
+['ثبات واتزان',85,'الأستك من غير وجع، والوقوف قدم قدام قدم ثابت مع السند.',[['sit','hinge','hip','rowx','wall','four'],['sit','hipx','heel','pull','chestp','cplank'],['hinge','hip','hipx','rowx','ohp','ever']],['shift','tandem','single','cplank'],['tandem','short','chair'],[20,25]],
+['جيم البيت',169,'الدكتور شاف الديكسا والتحاليل ووافق على الأوزان، والأخصائي شاف الانحناء من الورك مظبوط.',L4,['tandem','single','short','cplank'],['single','short','chair'],[25,35]],
+['محافظة طول العمر',267,'المستوى الرابع ماشي من غير وجع أو وقوع، والأخصائي راجع البرنامج.',L4,['tandem','single','shift','cplank'],['single','short','chair'],[35,40]]];
+const LABS={ca:'كالسيوم',alb:'ألبومين',pth:'هرمون الغدة الجار درقية PTH',vd:'فيتامين د',phos:'فوسفور',cr:'كرياتينين',k:'بوتاسيوم',a1c:'سكر تراكمي',fbs:'سكر صايم',ldl:'كوليسترول ضار LDL',hdl:'كوليسترول نافع HDL',tg:'دهون ثلاثية',hb:'هيموجلوبين',tsh:'هرمون الغدة الدرقية TSH',tn:'ديكسا: عنق الفخذ T',th:'ديكسا: الحوض كله T',ts:'ديكسا: الفقرات T'};
+const FEEL=['ok','heel','sore','bp','bad'];
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const at=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
-if(!S.start){S.start=iso(new Date())}save();
-// raw = رقم اليوم الحقيقي، ممكن يكون قبل البداية أو بعد السنة
-const raw=()=>{const t=new Date();return Math.round((new Date(t.getFullYear(),t.getMonth(),t.getDate())-at(S.start))/864e5)+1};
-const now=()=>Math.min(365,Math.max(1,raw()));
-const inYear=d=>d>=1&&d<=365;
+const okD=s=>typeof s==='string'&&/^\d{4}-\d\d-\d\d$/.test(s)&&iso(at(s))===s;
+const num=(v,a,b)=>typeof v==='number'&&isFinite(v)&&v>=a&&v<=b;
+// تنضيف أي بيانات جاية من التخزين أو من نسخة احتياطية
+const clean=r=>{
+ const o={start:r&&okD(r.start)?r.start:iso(new Date()),done:{},feel:{},open:{},ex:{},w:{},m:{},bp:[],lab:[],note:[],wt:{},bk:'',v:3};
+ if(!r||typeof r!=='object')return o;
+ const dk=k=>/^\d{1,3}$/.test(k)&&+k>=1&&+k<=365,ob=x=>x&&typeof x==='object'?x:{};
+ for(const k in ob(r.done))if(dk(k)&&r.done[k])o.done[+k]=1;
+ for(const k in ob(r.feel))if(dk(k)&&FEEL.includes(r.feel[k]))o.feel[+k]=r.feel[k];
+ for(const k in ob(r.open))if(/^[1-4]$/.test(k)){const v=r.v?r.open[k]:r.open[k]?ST[k][1]:0;if(num(v,1,365))o.open[k]=Math.round(v)}
+ for(const k in ob(r.ex))if(dk(k)){const e={},x=ob(r.ex[k]);for(const id in x)if(has(EX,id)&&x[id])e[id]=1;o.ex[+k]=e}
+ for(const k in ob(r.w))if(okD(k)&&num(r.w[k],35,250))o.w[k]=r.w[k];
+ for(const k in ob(r.m))if(okD(k)){const x={},y=ob(r.m[k]);if(num(y.c,40,200))x.c=y.c;if(num(y.r,0,60))x.r=Math.round(y.r);if('c' in x||'r' in x)o.m[k]=x}
+ if(Array.isArray(r.bp))for(const b of r.bp.slice(-3000))if(b&&typeof b.t==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(b.t)&&okD(b.t.slice(0,10))&&num(b.s,60,260)&&num(b.d,30,160)){const x={t:b.t,s:Math.round(b.s),d:Math.round(b.d)};if(num(b.p,30,220))x.p=Math.round(b.p);o.bp.push(x)}
+ o.bp.sort((a,b)=>a.t<b.t?-1:a.t>b.t?1:0);
+ if(Array.isArray(r.lab))for(const l of r.lab.slice(-600))if(l&&okD(l.d)&&typeof l.k==='string'&&has(LABS,l.k)&&num(l.v,-20,1e5))o.lab.push({d:l.d,k:l.k,v:l.v});
+ if(Array.isArray(r.note))for(const n of r.note.slice(-300))if(n&&okD(n.d)&&typeof n.x==='string'&&n.x.trim())o.note.push({d:n.d,x:n.x.trim().slice(0,300)});
+ for(const k of Object.keys(ob(r.wt)).filter(okD).sort().slice(-120))if(num(r.wt[k],1,20))o.wt[k]=Math.round(r.wt[k]);
+ if(okD(r.bk))o.bk=r.bk;
+ return o};
+let S,mem=true;
+try{S=clean(JSON.parse(localStorage.getItem('ankle-year')||'null'))}catch(e){mem=false;S=clean(null)}
+const save=()=>{try{localStorage.setItem('ankle-year',JSON.stringify(S))}catch(e){mem=false;$('store').textContent='المتصفح ده مش بيحفظ. افتحي التطبيق من متصفح عادي مش خفي.'}};
+let kept=false;const keep=()=>{if(kept)return;kept=true;try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}};
+save();
+const now=()=>{const t=new Date();return Math.min(365,Math.max(1,Math.round((new Date(t.getFullYear(),t.getMonth(),t.getDate())-at(S.start))/864e5)+1))};
 let day=now();
 const LEN=ST.map((x,k)=>(ST[k+1]?ST[k+1][1]:366)-x[1]);
 // S.open[k] = رقم اليوم اللي المستوى اتفتح فيه
-if(!S.v){for(const k in S.open)S.open[k]=ST[k][1];S.v=2;save()}
 const from=k=>k?S.open[k]:1;
 const active=d=>{let i=0;while(ST[i+1]&&S.open[i+1]&&d>=S.open[i+1])i++;return i};
-const dose=(id,i,d)=>{
- const t=EX[id][1], wk=Math.floor((d-from(i))/7), f=Math.min(1,wk/Math.max(1,LEN[i]/7-1));
- if(t==='w'){const[a,b]=ST[i][6];return ar(Math.round(a+(b-a)*f))+' دقيقة'}
- if(t==='t')return 'ثبات '+ar(20)+' ثانية × '+ar(3)+' لكل رجل';
- if(t==='h')return ar(i===4?30:i===3?Math.round((20+10*f)/5)*5:Math.round((10+20*f)/5)*5)+' ثانية × '+ar(3);
- if(t==='m'){const c=8+Math.round(4*f);return ar(c)+(c>10?' مرة':' مرات')+' × '+ar(2)}
- const sets=[1,f<.5?1:2,2,f<.5?2:3,3][i],reps=i===4?10:8+Math.round(4*(f===1?1:(f*2)%1));
- return ar(reps)+(reps>10?' مرة':' مرات')+' × '+ar(sets)+(sets===1?' مجموعة':' مجموعات')};
-const plan=d=>{
- const p=base(d);if(['bad','bp','sore'].includes(S.feel[d]))return p;
- if(S.feel[d]==='heel'){p.x=p.x.filter(x=>!['walk','heel','single','seatheel'].includes(x));p.n='شيلنا المشي ورفع الكعبين النهارده.'}
- p.x=[...new Set([...p.x,'towel','sole'])];return p};
+const mins=n=>ar(n)+(n<=10?' دقايق':' دقيقة');
+// الجرعة كنص، ووقتها التقريبي بالدقايق
+const info=(id,i,d)=>{
+ const t=EX[id][1],wk=Math.floor((d-from(i))/7),f=Math.max(0,Math.min(1,wk/Math.max(1,LEN[i]/7-1)));
+ if(t==='w'){const[a,b]=ST[i][6],n=Math.round(a+(b-a)*f);return[mins(n),n]}
+ if(t==='k'){const n=i?10:Math.round(5+5*f);return[mins(n),n]}
+ if(t==='t')return['ثبات '+ar(20)+' ثانية × '+ar(3)+' لكل رجل',2.5];
+ if(t==='h'){const n=i===4?30:i===3?Math.round((20+10*f)/5)*5:Math.round((10+20*f)/5)*5;return[ar(n)+' ثانية × '+ar(3)+(SIDE.has(id)?' لكل رجل':''),SIDE.has(id)?4:2.5]}
+ if(t==='m'){const c=8+Math.round(4*f);return[ar(c)+(c>10?' مرة':' مرات')+' × '+ar(2),2]}
+ const sets=[f<.5?1:2,f<.25?1:2,f<.5?2:3,3,3][i],reps=i===4?10:8+Math.round(4*(f===1?1:(f*2)%1));
+ return[ar(reps)+(reps>10?' مرة':' مرات')+' × '+ar(sets)+(sets===1?' مجموعة':' مجموعات')+(id==='clam'?' لكل جنب':UNI.has(id)?' لكل رجل':id==='four'?' لكل اتجاه':''),sets*(id==='four'?3.5:UNI.has(id)?2.2:1.4)+sets-1]};
+const WARM='سخني الأول 3 دقايق: مشي في المكان وإنتِ قاعدة أو ساندة، وحركي القدم لفوق وتحت. طلّعي النفس مع المجهود وماتكتميهوش. ارتاحي دقيقة بين المجموعات، وممكن تقسمي التمارين على مرتين في اليوم.',BAL='إيدك على الرخامة وحد قريب منك، واتنفسي عادي طول الثبات.',EASY='خدي وقتك، وممكن تقسمي المشي على مرتين.';
 const base=d=>{
- const i=active(d),s=ST[i],date=at(S.start);date.setDate(date.getDate()+d-1);const w=date.getDay();
- if(S.feel[d]==='bad'||S.feel[d]==='bp')return{t:'النهارده من غير تمارين',n:'',x:[],date,i};
- if(S.feel[d]==='sore')return{t:'يوم خفيف',n:'حركة بسيطة من غير وجع بس.',x:['pumps','abc'],date,i};
- if(w===5)return{t:'الجمعة: راحة وإطالة',n:'الراحة جزء من البرنامج.',x:['towel','sole'],date,i};
- if(w===6||w===1||w===3)return{t:i?'يوم تقوية':'يوم حركة هادية',n:i?'سخني الأول 3 دقايق: مشي في المكان وإنتِ ساندة، وحركي القدم لفوق وتحت. طلّعي النفس مع المجهود وماتكتميهوش. ارتاحي دقيقة بين المجموعات، وممكن تقسمي التمارين على مرتين في اليوم.':'كل التمارين وإنتِ قاعدة.',x:Array.isArray(s[3][0])?s[3][w===6?0:w===1?1:2]:s[3],date,i};
- if(w===2)return{t:i?'يوم اتزان خفيف ومشي':'يوم حركة ومشي',n:i?'إيدك على الرخامة وحد قريب منك، واتنفسي عادي طول الثبات.':'خدي وقتك.',x:[...s[5],'walk'],date,i};
- return{t:i?'يوم اتزان':'يوم قدم ومشي',n:i?'إيدك على الرخامة وحد قريب منك، واتنفسي عادي طول الثبات.':'خدي وقتك.',x:[...s[4],'walk'],date,i}};
-const url=v=>'https://www.youtube.com/watch?v='+v, canEmbed=location.hostname.endsWith('.github.io');
+ const i=active(d),s=ST[i],date=at(S.start);date.setDate(date.getDate()+d-1);const w=date.getDay(),fl=S.feel[d],str=w===6||w===1||w===3;
+ if(fl==='bad'||fl==='bp')return{t:'النهارده من غير تمارين',n:'',x:[],date,i};
+ if(fl==='sore')return{t:'يوم خفيف',n:str?'حركة بسيطة للكاحل من غير وجع، وتمارين الضهر وإنتِ قاعدة.':'حركة بسيطة من غير وجع بس.',x:str?['pumps','abc','rowx','pull']:['pumps','abc'],date,i};
+ if(w===5)return{t:'الجمعة: راحة وإطالة',n:'الراحة جزء من البرنامج. العضل بيتبني في يوم الراحة.',x:['towel','sole'],date,i};
+ if(str)return{t:'يوم تقوية الجسم كله',n:WARM,x:Array.isArray(s[3][0])?s[3][w===6?0:w===1?1:2]:s[3],date,i,k:1};
+ if(w===2)return{t:i?'يوم اتزان خفيف وقلب':'يوم حركة وقلب',n:i?BAL:EASY,x:[...s[5],'walk'],date,i};
+ return{t:i?'يوم اتزان ومشي':'يوم قدم وقلب ومشي',n:i?BAL:EASY,x:[...s[4],'walk'],date,i}};
+const plan=d=>{
+ const p=base(d),fl=S.feel[d];if(['bad','bp','sore'].includes(fl))return p;
+ if(fl==='heel'){const had=p.x.includes('walk');p.x=p.x.filter(x=>!['walk','heel','single','seatheel','step','carry'].includes(x));if(had&&!p.x.includes('chair'))p.x.push('chair');p.n='شيلنا المشي ورفع الكعبين والسلمة النهارده'+(had?'، وبدّلنا المشي بكارديو على الكرسي.':'.')}
+ p.x=[...new Set([...p.x,'towel','sole'])];return p};
+const url=v=>'https://www.youtube.com/watch?v='+v,canEmbed=location.hostname.endsWith('.github.io');
 const MSG={ok:'',bp:'مفيش تمارين النهارده. اقعدي وارتاحي 5 دقايق وقيسي الضغط، وقيسيه تاني بعدها. لو 180 على 110 أو أكتر، كلمي الدكتور النهارده. لو فوق 180 على 120 ومعاه وجع صدر أو ضهر، ضيق نفس، تنميل أو ضعف، زغللة أو صعوبة كلام: اتصلي بالإسعاف 123 فورًا.',heel:'ريّحي كعبك النهارده: حذاء مبطن حتى جوه البيت، ومن غير وقوف طويل. لو الوجع مستمر أكتر من أسبوع أو بيصحّيكي من النوم، كلمي الدكتور.',sore:'خففنا تمارين النهارده. ارفعي رجلك على مخدات 15 دقيقة. لو الزيادة فضلت أكتر من يومين، كلمي الأخصائي.',bad:'ماتتمرنيش النهارده. لو مش قادرة تمشي 4 خطوات، أو العظمة بتوجع لما تضغطي عليها، أو في وجع جديد في الضهر أو الورك، لازم كشف النهارده. وفي كل الأحوال كلمي الدكتور قبل ما ترجعي للتمارين.'};
+const fmt=s=>at(s).toLocaleDateString(LOC,{day:'numeric',month:'long',year:'numeric'}),fmtL=fmt;
+const ago=n=>{const x=new Date();x.setDate(x.getDate()-n);return iso(x)};
 $('map').innerHTML=Array.from({length:365},(_,k)=>`<button data-d="${k+1}" aria-label="يوم ${k+1}"></button>`).join('');
 $('lib').innerHTML=Object.values(EX).filter(e=>e[2]).map(e=>`<a href="${url(e[2])}" target="_blank" rel="noopener">${e[0]}</a>`).join('')+`<a href="${url('URnH4BXlzrQ')}" target="_blank" rel="noopener">بالعربي: 5 تمارين للكاحل</a>`;
-const ck=id=>!!(S.ex[day]||{})[id];
+const ck=id=>!!S.done[day]||!!(S.ex[day]||{})[id];
+// متوسط الضغط في آخر n يوم
+const avg=n=>{const k=ago(n),r=S.bp.filter(b=>b.t.slice(0,10)>k);if(!r.length)return null;const m=f=>Math.round(r.reduce((a,b)=>a+f(b),0)/r.length);return{s:m(b=>b.s),d:m(b=>b.d),n:r.length,r}};
+const hiBP=b=>b.s>=180||b.d>=110;
+// إيه اللي معاده النهارده
+const drawDue=()=>{
+ const box=$('due');if(day!==now()){box.hidden=true;return}
+ const r=[],lw=Object.keys(S.w).sort().pop(),lb=S.bp.length?S.bp[S.bp.length-1]:null,lm=Object.keys(S.m).sort().pop();
+ if(lb&&lb.t.slice(0,10)===iso(new Date())&&hiBP(lb)){box.hidden=false;box.innerHTML='<span><b>آخر قراءة ضغط النهارده عالية:</b> '+ar(lb.s)+' على '+ar(lb.d)+'. من غير تمرين لحد ما تنزل، وكلمي الدكتور النهارده.</span><a class="btn" href="#log">القراءات</a>';return}
+ if(!lb||lb.t.slice(0,10)<=ago(4))r.push('الضغط');if(!lw||lw<=ago(7))r.push('الوزن');if(!lm||lm<=ago(30))r.push('قياس الشهر');
+ box.hidden=!r.length;box.innerHTML='<span><b>معاد تسجيل:</b> '+r.join('، ')+'</span><a class="btn" href="#log">سجّلي</a>'};
+// الميه: S.wt[تاريخ] = عدد الكوبايات. المعاد المقترح بالساعة
+const WT=[8,9.5,11,13,15,17,19,21],CUPS=8;
+const drawH=()=>{const box=$('h2o');box.hidden=day!==now();if(box.hidden)return;
+ const c=S.wt[iso(new Date())]||0,n=new Date(),h=n.getHours()+n.getMinutes()/60,x=WT.filter(v=>v<=h).length;
+ $('hn').textContent=ar(c)+' من '+ar(CUPS);
+ $('hd').innerHTML=Array.from({length:CUPS},(_,i)=>`<i class="${i<c?'f':''}"></i>`).join('');
+ $('hm').textContent=c>=CUPS?'خلصتِ ميه النهارده.':c<x?'معاد كوباية ميه. المفروض '+ar(x)+' لحد دلوقتي.':'ماشية كويس.';
+ $('hu').disabled=!c};
+$('hp').onclick=()=>{keep();const d=iso(new Date());S.wt[d]=Math.min(20,(S.wt[d]||0)+1);save();drawH()};
+$('hu').onclick=()=>{const d=iso(new Date());if(S.wt[d]>1)S.wt[d]--;else delete S.wt[d];save();drawH()};
+const can=k=>k===1||(!!S.open[k-1]&&now()-S.open[k-1]>=14);
+const bar=k=>{const a=from(k),b=S.open[k+1]||366,n=Object.keys(S.done).filter(d=>d>=a&&d<b).length;return`<p>خلصتِ ${ar(n)} يوم في المستوى ده</p><div class="bar"><i style="width:${Math.min(100,n/LEN[k]*100)}%"></i></div>`};
+// أكل 30 يوم: فطار، بين الفطار والغدا، غدا، بين الغدا والعشا، عشا، ثم السعرات والبروتين والكالسيوم بالتقريب
+const FOOD=[["فول 6 معالق بليمون وكمون ومعلقة زيت صغيرة، بيضة مسلوقة، خيار وطماطم، نص رغيف بلدي","2 يوسفي و10 لوزات","ربع فرخة مشوية من غير جلد، ملوخية، 7 معالق رز، سلطة خضرا","تفاحة وعلبة زبادي","علبتين زبادي بالخيار والنعناع، جبنة قريش 50 جرام (معلقتين كبار)، ربع رغيف بلدي",1500,98,950],
+["جبنة قريش 100 جرام (4 معالق كبار) بمعلقة زيت زيتون صغيرة وزعتر، طماطم وخيار، نص رغيف بلدي، كوباية لبن","جوافة وعلبة زبادي","شوربة عدس طبقين صغيرين، نص رغيف بلدي، سلطة خضرا، علبة زبادي","تفاحة و10 لوزات","بيضة مسلوقة، جبنة قريش 50 جرام (معلقتين كبار)، سلطة خضرا، نص رغيف بلدي، علبة زبادي",1500,90,1110],
+["علبتين زبادي بـ4 معالق شوفان وتفاحة مقطعة و10 لوزات","جوافة وكوباية لبن","سمكة بلطي مشوية متوسطة، 7 معالق رز، سلطة خضرا كبيرة بمعلقة زيت زيتون صغيرة","موزة صغيرة وعلبة زبادي","شوربة خضار من غير مكعبات، جبنة قريش 100 جرام (4 معالق كبار)، نص رغيف بلدي",1490,97,1030],
+["فول 6 معالق بالطماطم والليمون ومعلقة زيت صغيرة، جبنة قريش 50 جرام (معلقتين كبار)، جرجير، نص رغيف بلدي","موزة صغيرة وكوباية لبن","صدر فراخ مشوي قد كف الإيد، بسلة بالجزر، 7 معالق رز، سلطة خضرا","2 يوسفي","علبتين زبادي بالخيار والنعناع، جبنة قريش 50 جرام (معلقتين كبار)، نص رغيف بلدي",1500,102,970],
+["أومليت بيضتين بالطماطم والفلفل ومعلقة زيت صغيرة، نص رغيف بلدي، كوباية لبن","برتقالة وكوباية لبن","لوبيا بالطماطم طبق متوسط، 5 معالق رز، سلطة خضرا","جوافة و10 لوزات","علبة زبادي، جبنة قريش 100 جرام (4 معالق كبار)، خيار وطماطم، نص رغيف بلدي",1500,84,1080],
+["فول 6 معالق بليمون وكمون ومعلقة زيت صغيرة، بيضة مسلوقة، خيار وطماطم، نص رغيف بلدي","تفاحة وعلبة زبادي","نص سمكة ماكريل مشوية (قطعة قد كف الإيد)، سلطة خضرا كبيرة بليمون، نص رغيف بلدي","2 يوسفي وكوباية لبن","شوربة عدس طبق صغير، جبنة قريش 50 جرام (معلقتين كبار)، ربع رغيف بلدي، علبة زبادي",1500,89,900],
+["3 أقراص طعمية في الفرن أو الإير فراير، معلقة طحينة صغيرة، خيار وطماطم وجرجير، نص رغيف بلدي، علبة زبادي","برتقالة و4 أنصاص عين جمل","لحمة حمرا مسلوقة من غير دهن 3 قطع صغيرة، سبانخ بالطماطم، 7 معالق رز، سلطة خضرا","كوباية فراولة وعلبة زبادي","نص علبة تونة مصفّاة ومشطوفة بليمون، سلطة خضرا كبيرة، نص رغيف بلدي، علبة زبادي",1500,92,900],
+["أومليت بيضتين بالطماطم والفلفل ومعلقة زيت صغيرة، نص رغيف بلدي، كوباية لبن","جوافة","ربع فرخة مشوية من غير جلد، قرنبيط في الفرن، 3 أرباع رغيف بلدي، سلطة خضرا","برتقالة وعلبة زبادي","فول 5 معالق بليمون وكمون، سلطة خضرا، ربع رغيف بلدي، علبة زبادي",1500,99,950],
+["جبنة قريش 100 جرام (4 معالق كبار) بمعلقة زيت زيتون صغيرة وزعتر، طماطم وخيار، نص رغيف بلدي، كوباية لبن","موزة صغيرة وكوباية لبن","فيليه سمك في الفرن قد كف الإيد، بطاطساية كبيرة في الفرن، خضار سوتيه، سلطة خضرا","تفاحة و10 لوزات","بيضة مسلوقة، جبنة قريش 50 جرام (معلقتين كبار)، سلطة خضرا، ربع رغيف بلدي، علبة زبادي",1500,101,1060],
+["فول 6 معالق بليمون وكمون ومعلقة زيت صغيرة، بيضة مسلوقة، خيار وطماطم، نص رغيف بلدي","كوباية فراولة وكوباية لبن","فاصوليا بيضا بالطماطم طبق متوسط، 5 معالق رز، سلطة خضرا","برتقالة وعلبة زبادي","نص علبة تونة مصفّاة ومشطوفة بليمون، سلطة خضرا كبيرة، نص رغيف بلدي، علبة زبادي",1500,87,970],
+["فول 6 معالق بالطماطم والليمون ومعلقة زيت صغيرة، جبنة قريش 50 جرام (معلقتين كبار)، جرجير، نص رغيف بلدي","موزة صغيرة وكوباية لبن","صدر فراخ مشوي قد كف الإيد، بامية بالطماطم، 7 معالق رز، سلطة خضرا","2 يوسفي","علبتين زبادي بالخيار والنعناع، جبنة قريش 50 جرام (معلقتين كبار)، نص رغيف بلدي",1500,102,970],
+["جبنة قريش 100 جرام (4 معالق كبار) بمعلقة زيت زيتون صغيرة وزعتر، طماطم وخيار، نص رغيف بلدي، كوباية لبن","برتقالة وكوباية لبن","سردين مشوي 4 حبات، سلطة خضرا كبيرة، 3 أرباع رغيف بلدي، معلقة طحينة صغيرة","جوافة و10 لوزات","فول 5 معالق بليمون وكمون، سلطة خضرا، ربع رغيف بلدي، علبة زبادي",1500,96,1150],
+["شوفان 5 معالق مطبوخ في كوباية لبن، موزة صغيرة، قرفة، و4 أنصاص عين جمل","جوافة وكوباية لبن","شيش طاووق مشوي قد كف الإيد، فاصوليا خضرا بالطماطم، 7 معالق رز، سلطة خضرا","برتقالة وعلبة زبادي","ساندوتش من فراخ الغدا: نص صدر مفتت في نص رغيف بلدي مع خس وطماطم، علبة زبادي",1500,100,1080],
+["فول 6 معالق بليمون وكمون ومعلقة زيت صغيرة، بيضة مسلوقة، خيار وطماطم، نص رغيف بلدي","كوباية فراولة وكوباية لبن","كشري بيتي طبق متوسط (عدس كتير، من غير تقلية)، سلطة خضرا، علبة زبادي","موزة صغيرة وعلبة زبادي","علبة زبادي، جبنة قريش 100 جرام (4 معالق كبار)، خيار وطماطم، نص رغيف بلدي",1500,84,1060],
+["أومليت بيضتين بالطماطم والفلفل ومعلقة زيت صغيرة، نص رغيف بلدي، كوباية لبن","2 يوسفي و10 لوزات","ربع فرخة مشوية من غير جلد، ملوخية، 3 أرباع رغيف بلدي، سلطة خضرا","برتقالة","فول 5 معالق بليمون وكمون، سلطة خضرا، ربع رغيف بلدي، علبة زبادي",1500,96,940],
+["بيضة مسلوقة، جبنة قريش 50 جرام (معلقتين كبار)، خيار وطماطم وجرجير، نص رغيف بلدي، كوباية لبن","تفاحة و10 لوزات","سمكة بلطي مشوية متوسطة، 7 معالق رز، سلطة خضرا كبيرة بمعلقة زيت زيتون صغيرة","2 يوسفي وكوباية لبن","شوربة عدس طبق صغير، جبنة قريش 50 جرام (معلقتين كبار)، ربع رغيف بلدي، علبة زبادي",1500,102,1050],
+["علبتين زبادي بـ4 معالق شوفان وتفاحة مقطعة و10 لوزات","جزراية وخيارة وعلبة زبادي","لحمة حمرا مسلوقة من غير دهن 3 قطع صغيرة، بسلة بالجزر، 7 معالق رز، سلطة خضرا","جوافة وكوباية لبن","شوربة خضار من غير مكعبات، جبنة قريش 100 جرام (4 معالق كبار)، نص رغيف بلدي",1500,90,1080],
+["فول 6 معالق بالطماطم والليمون ومعلقة زيت صغيرة، جبنة قريش 50 جرام (معلقتين كبار)، جرجير، نص رغيف بلدي","جوافة وعلبة زبادي","شوربة عدس طبقين صغيرين، نص رغيف بلدي، سلطة خضرا، علبة زبادي","2 يوسفي و10 لوزات","نص علبة تونة مصفّاة ومشطوفة بليمون، سلطة خضرا كبيرة، نص رغيف بلدي، علبة زبادي",1500,92,920],
+["أومليت بيضتين بالطماطم والفلفل ومعلقة زيت صغيرة، نص رغيف بلدي، كوباية لبن","برتقالة و4 أنصاص عين جمل","صينية فراخ بالخضار في الفرن: صدر فراخ، كوسة وجزر وبطاطساية متوسطة، سلطة خضرا","2 يوسفي وكوباية لبن","شوربة عدس طبق صغير، جبنة قريش 50 جرام (معلقتين كبار)، ربع رغيف بلدي، علبة زبادي",1490,102,1040],
+["جبنة قريش 100 جرام (4 معالق كبار) بمعلقة زيت زيتون صغيرة وزعتر، طماطم وخيار، نص رغيف بلدي، كوباية لبن","موزة صغيرة وكوباية لبن","نص سمكة ماكريل مشوية (قطعة قد كف الإيد)، سلطة خضرا كبيرة بليمون، نص رغيف بلدي","تفاحة و10 لوزات","فول 5 معالق بليمون وكمون، سلطة خضرا، ربع رغيف بلدي، علبة زبادي",1480,87,1000],
+["3 أقراص طعمية في الفرن أو الإير فراير، معلقة طحينة صغيرة، خيار وطماطم وجرجير، نص رغيف بلدي، علبة زبادي","كوباية فراولة وكوباية لبن","كفتة فراخ في الفرن 4 صوابع، 8 معالق مكرونة بصلصة طماطم، سلطة خضرا","موزة صغيرة وعلبة زبادي","علبة زبادي، جبنة قريش 100 جرام (4 معالق كبار)، خيار وطماطم، نص رغيف بلدي",1500,96,1090],
+["فول 6 معالق بليمون وكمون ومعلقة زيت صغيرة، بيضة مسلوقة، خيار وطماطم، نص رغيف بلدي","برتقالة و4 أنصاص عين جمل","ربع فرخة مسلوقة من غير جلد، شوربة لسان عصفور طبق صغير، خضار سوتيه، سلطة خضرا","2 يوسفي وكوباية لبن","علبتين زبادي بالخيار والنعناع، جبنة قريش 50 جرام (معلقتين كبار)، نص رغيف بلدي",1490,100,970],
+["بيضة مسلوقة، جبنة قريش 50 جرام (معلقتين كبار)، خيار وطماطم وجرجير، نص رغيف بلدي، كوباية لبن","تفاحة وعلبة زبادي","فيليه سمك في الفرن قد كف الإيد، 7 معالق رز، خضار سوتيه، سلطة خضرا","موزة صغيرة وكوباية لبن","شوربة خضار من غير مكعبات، جبنة قريش 100 جرام (4 معالق كبار)، نص رغيف بلدي",1500,102,1070],
+["جبنة قريش 100 جرام (4 معالق كبار) بمعلقة زيت زيتون صغيرة وزعتر، طماطم وخيار، نص رغيف بلدي، كوباية لبن","برتقالة وكوباية لبن","لوبيا بالطماطم طبق متوسط، 5 معالق رز، سلطة خضرا","جوافة و10 لوزات","بيضة مسلوقة، جبنة قريش 50 جرام (معلقتين كبار)، سلطة خضرا، نص رغيف بلدي، علبة زبادي",1500,87,1120],
+["شوفان 5 معالق مطبوخ في كوباية لبن، موزة صغيرة، قرفة، و4 أنصاص عين جمل","جوافة وكوباية لبن","شيش طاووق مشوي قد كف الإيد، تورلي خضار بالطماطم، 7 معالق رز، سلطة خضرا","كوباية فراولة وعلبة زبادي","ساندوتش من فراخ الغدا: نص صدر مفتت في نص رغيف بلدي مع خس وطماطم، علبة زبادي",1490,100,1050],
+["أومليت بيضتين بالطماطم والفلفل ومعلقة زيت صغيرة، نص رغيف بلدي، كوباية لبن","جوافة وعلبة زبادي","سردين مشوي 4 حبات، 7 معالق رز، سلطة خضرا كبيرة","2 يوسفي و10 لوزات","فول 5 معالق بليمون وكمون، سلطة خضرا، ربع رغيف بلدي، علبة زبادي",1500,87,990],
+["علبتين زبادي بـ4 معالق شوفان وتفاحة مقطعة و10 لوزات","2 يوسفي وكوباية لبن","صدر فراخ مشوي قد كف الإيد، فاصوليا خضرا بالطماطم، 7 معالق رز، سلطة خضرا","جوافة","نص علبة تونة مصفّاة ومشطوفة بليمون، سلطة خضرا كبيرة، نص رغيف بلدي، علبة زبادي",1490,101,1060],
+["3 أقراص طعمية في الفرن أو الإير فراير، معلقة طحينة صغيرة، خيار وطماطم وجرجير، نص رغيف بلدي، علبة زبادي","كوباية فراولة وكوباية لبن","شوربة عدس طبقين صغيرين، نص رغيف بلدي، سلطة خضرا، علبة زبادي","جوافة و10 لوزات","علبة زبادي، جبنة قريش 100 جرام (4 معالق كبار)، خيار وطماطم، نص رغيف بلدي",1490,84,1140],
+["فول 6 معالق بالطماطم والليمون ومعلقة زيت صغيرة، جبنة قريش 50 جرام (معلقتين كبار)، جرجير، نص رغيف بلدي","برتقالة وكوباية لبن","لحمة حمرا مسلوقة من غير دهن 3 قطع صغيرة، ملوخية، 7 معالق رز، سلطة خضرا","كوباية فراولة وعلبة زبادي","شوربة خضار من غير مكعبات، جبنة قريش 100 جرام (4 معالق كبار)، نص رغيف بلدي",1500,99,990],
+["شوفان 5 معالق مطبوخ في كوباية لبن، موزة صغيرة، قرفة، و4 أنصاص عين جمل","جوافة وكوباية لبن","ربع فرخة مشوية من غير جلد، خضار مشكل في الفرن، 7 معالق رز، سلطة خضرا","جزراية وخيارة وعلبة زبادي","ساندوتش من فراخ الغدا: نص صدر مفتت في نص رغيف بلدي مع خس وطماطم، علبة زبادي",1490,102,1050]];
+const SHOP=[["عيش بلدي: 7 أرغفة","رز: 300 جرام","شوفان: 40 جرام","بيض: 5 بيضات","لبن قليل الدسم: 1 لتر","زبادي لايت: 17 علبة","جبنة قريش قليلة الملح: 550 جرام","فول مدمس: 550 جرام","عجينة طعمية: 3 أقراص","أرباع فراخ: 1","صدور فراخ: 200 جرام","لحمة حمرا من غير دهن: 130 جرام","بلطي: 1 سمكة متوسطة","ماكريل: 1 سمكة","تونة في ميه: 1 علبة","عدس أصفر: 90 جرام","لوبيا أو فاصوليا بيضا ناشفة: 70 جرام","فاكهة: برتقال 2، يوسفي 6، جوافة 3، تفاح 4، موز 2، فراولة 150 جرام","مكسرات غير مملحة: لوز ني 40 حبة، عين جمل 4 أنصاص","خضار للسلطة كل يوم: خيار، طماطم، خس أو جرجير، جزر، ليمون","خضار الطبخ المكتوب في غدا كل يوم"],
+["عيش بلدي: 8 أرغفة","رز: 200 جرام","بطاطس: 1 حبة","شوفان: 50 جرام","بيض: 5 بيضات","لبن قليل الدسم: 2 لتر","زبادي لايت: 13 علبة","جبنة قريش قليلة الملح: 450 جرام","فول مدمس: 800 جرام","أرباع فراخ: 1","صدور فراخ: 400 جرام","فيليه سمك: 200 جرام","سردين: 4 حبات","تونة في ميه: 1 علبة","للكشري: عدس بجبة ورز ومكرونة","لوبيا أو فاصوليا بيضا ناشفة: 70 جرام","فاكهة: برتقال 4، يوسفي 2، جوافة 3، تفاح 1، موز 4، فراولة 300 جرام","مكسرات غير مملحة: لوز ني 20 حبة، عين جمل 4 أنصاص","خضار للسلطة كل يوم: خيار، طماطم، خس أو جرجير، جزر، ليمون","خضار الطبخ المكتوب في غدا كل يوم"],
+["عيش بلدي: 8 أرغفة","رز: 150 جرام","مكرونة ولسان عصفور: كيس صغير","بطاطس: 1 حبة","شوفان: 40 جرام","بيض: 5 بيضات","لبن قليل الدسم: 2 لتر","زبادي لايت: 13 علبة","جبنة قريش قليلة الملح: 500 جرام","فول مدمس: 450 جرام","عجينة طعمية: 3 أقراص","أرباع فراخ: 1","صدور فراخ: 200 جرام","فراخ مفرومة للكفتة: 150 جرام","لحمة حمرا من غير دهن: 130 جرام","بلطي: 1 سمكة متوسطة","ماكريل: 1 سمكة","تونة في ميه: 1 علبة","عدس أصفر: 120 جرام","فاكهة: برتقال 2، يوسفي 8، جوافة 2، تفاح 3، موز 2، فراولة 150 جرام","مكسرات غير مملحة: لوز ني 50 حبة، عين جمل 4 أنصاص","خضار للسلطة كل يوم: خيار، طماطم، خس أو جرجير، جزر، ليمون","خضار الطبخ المكتوب في غدا كل يوم"],
+["عيش بلدي: 7 أرغفة","رز: 300 جرام","مكرونة ولسان عصفور: كيس صغير","شوفان: 90 جرام","بيض: 5 بيضات","لبن قليل الدسم: 2 لتر","زبادي لايت: 14 علبة","جبنة قريش قليلة الملح: 450 جرام","فول مدمس: 350 جرام","عجينة طعمية: 3 أقراص","أرباع فراخ: 1","صدور فراخ: 400 جرام","فيليه سمك: 200 جرام","سردين: 4 حبات","تونة في ميه: 1 علبة","عدس أصفر: 60 جرام","لوبيا أو فاصوليا بيضا ناشفة: 70 جرام","فاكهة: برتقال 2، يوسفي 6، جوافة 5، تفاح 2، موز 2، فراولة 300 جرام","مكسرات غير مملحة: لوز ني 40 حبة، عين جمل 8 أنصاص","خضار للسلطة كل يوم: خيار، طماطم، خس أو جرجير، جزر، ليمون","خضار الطبخ المكتوب في غدا كل يوم"],
+["عيش بلدي: 2 رغيف","رز: 150 جرام","شوفان: 50 جرام","لبن قليل الدسم: 1 لتر","زبادي لايت: 3 علبة","جبنة قريش قليلة الملح: 150 جرام","فول مدمس: 200 جرام","أرباع فراخ: 1","صدور فراخ: 100 جرام","لحمة حمرا من غير دهن: 130 جرام","فاكهة: برتقال 1، جوافة 1، موز 1، فراولة 150 جرام","مكسرات غير مملحة: عين جمل 4 أنصاص","خضار للسلطة كل يوم: خيار، طماطم، خس أو جرجير، جزر، ليمون","خضار الطبخ المكتوب في غدا كل يوم"]];
+const MN=['الفطار','بين الفطار والغدا','الغدا','بين الغدا والعشا','العشا'];
+const drawF=()=>{const i=(day-1)%30,f=FOOD[i],w=Math.min(4,Math.floor(i/7));
+ $('fday').textContent='أكل يوم '+ar(day);
+ $('meal').innerHTML=MN.map((m,k)=>`<div><h3>${m}</h3><p>${f[k]}</p></div>`).join('');
+ $('ftot').textContent='مجموع اليوم بالتقريب: '+ar(f[5])+' سعر، '+ar(f[6])+' جرام بروتين، '+ar(f[7])+' مجم كالسيوم.';
+ $('shopt').textContent='مشتريات الأسبوع ده: أيام '+ar(w*7+1)+' لـ'+ar(Math.min(30,w*7+7))+' من النظام';
+ $('shop').innerHTML=SHOP[w].map(x=>`<li>${x}</li>`).join('')};
+$('mon').innerHTML=FOOD.map((d,i)=>`<div><h3>يوم ${ar(i+1)}</h3>${MN.map((m,k)=>`<p><b>${m}:</b> ${d[k]}</p>`).join('')}</div>`).join('');
 const draw=()=>{
- const p=plan(day),n=Object.keys(S.done).filter(inYear).length,r=raw();
- $('dayname').textContent='يوم '+ar(day)+' من '+ar(365)+(day===r?'، النهارده':r<1?'، البرنامج لسه مابدأش':r>365?'، السنة خلصت':'');
- $('stagename').textContent=p.date.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'})+'. المستوى '+ar(p.i+1)+' من '+ar(5)+': '+ST[p.i][0];
- $('count').textContent='خلصتِ '+ar(n)+' يوم';
+ const p=plan(day),t=now(),n=Object.keys(S.done).length,fl=S.feel[day];
+ $('dayname').textContent='يوم '+ar(day)+' من '+ar(365)+(day===t?'، النهارده':'');
+ $('stagename').textContent=p.date.toLocaleDateString(LOC,{weekday:'long',day:'numeric',month:'long'})+'. المستوى '+ar(p.i+1)+': '+ST[p.i][0];
+ document.querySelectorAll('#feel button').forEach(b=>b.setAttribute('aria-pressed',fl===b.dataset.f));
+ $('warn').textContent=MSG[fl]||'';
+ $('dtitle').textContent=p.t;$('dnote').textContent=p.n;
+ const gs=[...new Set(p.x.map(id=>EX[id][3]))].filter(g=>g!=='flex').map(g=>G[g]);
+ let mn=p.k?3:0;for(const id of p.x)mn+=info(id,p.i,day)[1];mn=Math.max(5,Math.round(mn/5)*5);
+ $('dmeta').textContent=p.x.length?(gs.length?'النهارده بيشتغل: '+gs.join('، ')+'. ':'')+'حوالي '+mins(mn)+'.':'';
+ $('prog').textContent=p.x.length?'خلصتِ '+ar(p.x.filter(ck).length)+' من '+ar(p.x.length)+' تمارين':'';
+ const seen={};for(const d in S.ex)for(const id in S.ex[d])seen[id]=(seen[id]||0)+1;
+ $('list').innerHTML=p.x.map(id=>{const e=EX[id],on=ck(id),l=LOAD(id,p.i);return`<article class="ex ${on?'on':''}"><div class="top"><h3>${e[0]}</h3><span class="chip">${G[e[3]]}</span></div><p class="dose">${info(id,p.i,day)[0]}</p>${l?`<p><b>الحمل:</b> ${l}</p>`:''}<details ${!on&&(seen[id]||0)<3?'open':''}><summary>طريقة التمرين</summary><p><b>محتاجة:</b> ${DT[id][0]}</p><ol>${DT[id][1].split('|').map(x=>`<li>${x}</li>`).join('')}</ol><p><b>خدي بالك:</b> ${DT[id][2]}</p><p><b>بيفيد:</b> ${DT[id][3]}</p></details><div class="acts">${e[2]?`<a class="btn" data-v="${e[2]}" href="${url(e[2])}" target="_blank" rel="noopener">شوفي الفيديو</a>`:''}<button data-c="${id}" aria-pressed="${on}" ${day>t?'disabled':''}>${on?'✓ خلّصته':'خلّصته'}</button></div></article>`}).join('');
+ $('done').hidden=!p.x.length||day>t;$('done').textContent=S.done[day]?'اليوم ده خلص. اضغطي للتراجع':'علّمي على كل تمارين اليوم';$('done').setAttribute('aria-pressed',!!S.done[day]);
+ document.querySelectorAll('[data-go="-1"]').forEach(b=>b.disabled=day===1);document.querySelectorAll('[data-go="1"]').forEach(b=>b.disabled=day===365);
+ $('start').value=S.start;
+ $('s1').textContent=ar(n);$('s2').textContent=ar(active(t)+1);$('s3').textContent=ar(365-t);
  document.querySelectorAll('#map button').forEach(b=>{b.className=(S.done[b.dataset.d]?'done ':'')+(+b.dataset.d===day?'sel':'')});
- document.querySelectorAll('#feel button').forEach(b=>b.setAttribute('aria-pressed',S.feel[day]===b.dataset.f));
- $('warn').textContent=MSG[S.feel[day]]||'';
- $('dtitle').textContent=p.t;$('dnote').textContent=p.n;$('prog').textContent=p.x.length?'خلصتِ '+ar(p.x.filter(ck).length)+' من '+ar(p.x.length)+' تمارين النهارده':'';
- $('list').innerHTML=p.x.map(id=>{const e=EX[id];return`<article class="ex ${ck(id)?'on':''}"><h3>${e[0]}</h3><p class="dose">${dose(id,p.i,day)}</p><p><b>محتاجة:</b> ${DT[id][0]}</p><ol>${DT[id][1].split('|').map(x=>`<li>${x}</li>`).join('')}</ol><p><b>خدي بالك:</b> ${DT[id][2]}</p><p><b>بيفيد:</b> ${DT[id][3]}</p>${e[2]?`<a class="btn" data-v="${e[2]}" href="${url(e[2])}" target="_blank" rel="noopener">شوفي الفيديو</a>`:''}<button data-c="${id}" aria-pressed="${ck(id)}" ${day>r?'disabled':''}>${ck(id)?'✓ خلصته':'علّمي إنك خلصتيه'}</button></article>`}).join('');
- $('done').hidden=['bad','bp'].includes(S.feel[day])||day>r;$('done').textContent=S.done[day]?'اليوم ده خلص. اضغطي للتراجع':'علّمي على كل تمارين اليوم';$('done').setAttribute('aria-pressed',!!S.done[day]);
- $('prev').disabled=day===1;$('next').disabled=day===365;$('start').value=S.start;
- $('stages').innerHTML=ST.map((s,k)=>`<div class="st"><div><h3>المستوى ${ar(k+1)}: ${s[0]}</h3><p>${s[2]}</p><p>${k&&!S.open[k]?'المدة المعتادة: '+ar(Math.round(LEN[k]/7))+' أسبوع':S.open[k]||!k?'بدأ يوم '+ar(Math.max(1,from(k))):''}</p>${k&&!S.open[k]?'':bar(k)}</div>${k?`<button data-s="${k}" aria-pressed="${!!S.open[k]}" ${S.open[k]||can(k)?'':'disabled'}>${S.open[k]?'مفتوحة':'الأخصائي وافق'}</button>`:''}</div>`).join('')};
-const can=k=>k===1||(!!S.open[k-1]&&raw()-S.open[k-1]>=14);
-const bar=k=>{const a=from(k),b=S.open[k+1]||366,n=Object.keys(S.done).filter(d=>inYear(d)&&d>=a&&d<b).length;return`<p>خلصتِ ${ar(n)} يوم في المستوى ده</p><div class="bar"><i style="width:${Math.min(100,n/LEN[k]*100)}%"></i></div>`};
+ $('stages').innerHTML=ST.map((s,k)=>`<div class="st"><div><h3>المستوى ${ar(k+1)}: ${s[0]}</h3><p>${s[2]}</p><p>${k&&!S.open[k]?'المدة المعتادة: '+(w=>ar(w)+(w<=10?' أسابيع':' أسبوع'))(Math.round(LEN[k]/7)):'بدأ يوم '+ar(from(k))}</p>${k&&!S.open[k]?'':bar(k)}</div>${k?`<button data-s="${k}" aria-pressed="${!!S.open[k]}" ${S.open[k]||can(k)?'':'disabled'}>${S.open[k]?'مفتوح':'الأخصائي وافق'}</button>`:''}</div>`).join('');
+ drawDue();drawH();drawF()};
 const go=d=>{day=Math.min(365,Math.max(1,d));draw()};
-$('prev').onclick=()=>go(day-1);$('next').onclick=()=>go(day+1);$('today').onclick=()=>go(now());
-$('map').onclick=e=>{const d=e.target.dataset.d;if(d)go(+d)};
-$('feel').onclick=e=>{const f=e.target.dataset.f;if(!f)return;if(S.feel[day]===f)delete S.feel[day];else S.feel[day]=f;if(f==='bad'||f==='bp'){delete S.done[day];delete S.ex[day]}else if(S.ex[day]){if(plan(day).x.every(ck))S.done[day]=1;else if(S.feel[day]!=='sore')delete S.done[day]}save();draw()};
-$('done').onclick=()=>{if(S.done[day]){delete S.done[day];delete S.ex[day]}else{S.done[day]=1;S.ex[day]=Object.fromEntries(plan(day).x.map(x=>[x,1]))}save();draw()};
-$('stages').onclick=e=>{const k=+e.target.dataset.s;if(!k)return;if(S.open[k]){if(!confirm('تقفلي المستوى '+ar(k+1)+'؟ أي مستوى بعده هيتقفل كمان.'))return;for(let j=k;j<ST.length;j++)delete S.open[j]}else if(can(k))S.open[k]=now();save();draw()};
-$('start').onchange=e=>{const v=e.target.value;if(!v||v<'2000')return;const b=raw();S.start=v;const m=raw()-b,mv=o=>Object.fromEntries(Object.entries(o).map(([d,x])=>[+d+m,x]));
- // كل العلامات تفضل على تاريخها الحقيقي
- S.done=mv(S.done);S.ex=mv(S.ex);S.feel=mv(S.feel);for(const k in S.open)S.open[k]+=m;save();last=raw();go(now())};
-$('list').onclick=e=>{const c=e.target.dataset.c;if(c){const o=S.ex[day]||(S.ex[day]={});if(o[c])delete o[c];else o[c]=1;if(plan(day).x.every(ck))S.done[day]=1;else delete S.done[day];save();const y=scrollY;draw();scrollTo(0,y);document.querySelector(`[data-c="${c}"]`)?.focus({preventScroll:true});return}const v=e.target.dataset.v;if(!v||!canEmbed)return;e.preventDefault();const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+v+'?autoplay=1&rel=0';f.allow='autoplay; encrypted-media; fullscreen';f.referrerPolicy='strict-origin-when-cross-origin';f.title='فيديو التمرين';const l=document.createElement('a');l.href=url(v);l.target='_blank';l.rel='noopener';l.className='btn';l.textContent='لو مش شغال، افتحيه على يوتيوب';e.target.replaceWith(f,l)};
-// لو الصفحة فضلت مفتوحة لتاني يوم
-let last=raw();const wake=()=>{if(document.hidden||raw()===last)return;const was=Math.min(365,Math.max(1,last));last=raw();if(day===was)go(now());else draw()};
-document.addEventListener('visibilitychange',wake);addEventListener('focus',wake);addEventListener('pageshow',wake);
-if(!mem)$('store').textContent='المتصفح ده مش بيحفظ العلامات.';
-draw();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){const g=+b.dataset.go;go(g?day+g:now())}});
+$('map').onclick=e=>{const d=e.target.dataset.d;if(d){go(+d);location.hash='#today'}};
+$('feel').onclick=e=>{const f=e.target.dataset.f;if(!f)return;if(S.feel[day]===f)delete S.feel[day];else S.feel[day]=f;if(f==='bad'||f==='bp'){delete S.done[day];delete S.ex[day]}save();draw()};
+$('done').onclick=()=>{keep();if(S.done[day]){delete S.done[day];delete S.ex[day]}else{S.done[day]=1;S.ex[day]=Object.fromEntries(plan(day).x.map(x=>[x,1]))}save();draw()};
+$('stages').onclick=e=>{const k=+e.target.dataset.s;if(!k)return;if(S.open[k])for(let j=k;j<ST.length;j++)delete S.open[j];else if(can(k))S.open[k]=now();save();draw()};
+$('start').onchange=e=>{if(!okD(e.target.value))return;const b=now();S.start=e.target.value;const m=now()-b;for(const k in S.open)S.open[k]=Math.min(365,Math.max(1,S.open[k]+m));save();go(now())};
+$('list').onclick=e=>{
+ const c=e.target.dataset.c;
+ if(c){keep();const o=S.ex[day]||(S.ex[day]={}),px=plan(day).x;if(S.done[day]){for(const x of px)o[x]=1;delete S.done[day]}if(o[c])delete o[c];else o[c]=1;if(px.every(x=>o[x]))S.done[day]=1;save();const y=scrollY;draw();scrollTo(0,y);const b=document.querySelector(`[data-c="${c}"]`);if(b)b.focus({preventScroll:true});return}
+ const v=e.target.dataset.v;if(!v||!canEmbed)return;e.preventDefault();
+ const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+v+'?autoplay=1&rel=0';f.allow='autoplay; encrypted-media; fullscreen';f.referrerPolicy='strict-origin-when-cross-origin';f.title='فيديو التمرين';
+ const l=document.createElement('a');l.href=url(v);l.target='_blank';l.rel='noopener';l.className='btn';l.textContent='لو مش شغال، افتحيه على يوتيوب';e.target.replaceWith(f,l)};
+// الضغط: S.bp = [{t: وقت، s: الكبير، d: الصغير، p: نبض}]
+const bpT=b=>{const d=new Date(b.t);return d.toLocaleDateString(LOC,{weekday:'long',day:'numeric',month:'long'})+'، '+d.toLocaleTimeString(LOC,{hour:'numeric',minute:'2-digit'})};
+const bpMsg=(s,d)=>s>=180||d>=110?'ضغط عالي قوي. اقعدي 5 دقايق وقيسي تاني. لو لسه كده: من غير تمرين النهارده، وكلمي الدكتور النهارده. ولو معاه وجع في الصدر أو ضيق نفس أو ضعف أو صعوبة في الكلام: إسعاف 123.':s<90||d<60?'ضغط واطي. لو معاه دوخة: اقعدي واشربي ميه ومن غير تمرين، وكلمي الدكتور. ممكن الجرعة تحتاج مراجعة.':s>=135||d>=85?'أعلى من المعتاد في البيت. قراءة واحدة مش حكم. قيسي تاني بعد دقيقة وكملي تسجيل.':s>=130||d>=80?'على الحد. كملي تسجيل.':'قراءة كويسة.';
+const drawB=()=>{
+ $('bl').innerHTML=S.bp.map((b,i)=>`<div><span>${bpT(b)}<b>${ar(b.s)} على ${ar(b.d)}${b.p?'، نبض '+ar(b.p):''}</b></span><button data-b="${i}">امسحي</button></div>`).slice(-12).reverse().join('');
+ const a=avg(7);
+ $('bavg').textContent=!S.bp.length?'سجّلي أول قراءة. المعتاد لمتوسط البيت أقل من 135 على 85، وهدفك بالظبط يحدده الدكتور.':a&&a.n>1?'متوسط آخر 7 أيام: '+ar(a.s)+' على '+ar(a.d)+' من '+ar(a.n)+' قراءات. '+(a.s>=135||a.d>=85?'ده أعلى من المعتاد لقياس البيت. وري القراءات للدكتور، وماتغيريش الدوا من نفسك.':a.s<130&&a.d<80?'ده في المعتاد لقياس البيت.':'ده على الحد. كملي تسجيل.'):'المتوسط بيتحسب من قراءتين أو أكتر في آخر 7 أيام.'};
+$('bf').onsubmit=e=>{e.preventDefault();keep();const s=parseInt($('sys').value,10),d=parseInt($('dia').value,10),p=parseInt($('pul').value,10);if(!num(s,60,260)||!num(d,30,160)||d>=s){$('bmsg').textContent='راجعي الأرقام: الكبير الأول وبعدين الصغير.';return}
+ const n=new Date(),x={t:iso(n)+'T'+String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0'),s,d};if(num(p,30,220))x.p=p;S.bp.push(x);$('sys').value=$('dia').value=$('pul').value='';save();$('bmsg').textContent=bpMsg(s,d);drawB();drawDue()};
+$('bl').onclick=e=>{const i=e.target.dataset.b;if(i!=null){S.bp.splice(+i,1);save();$('bmsg').textContent='';drawB();drawDue()}};
+// الوزن: S.w[تاريخ] = كيلو
+const drawW=()=>{
+ const k=Object.keys(S.w).sort(),n=k.length,kg=x=>ar(Math.round(x*10)/10)+' كيلو';
+ $('wl').innerHTML=k.slice(-12).reverse().map(d=>`<div><span>${fmt(d)}<b>${kg(S.w[d])}</b></span><button data-w="${d}">امسحي</button></div>`).join('');
+ if(!n){$('wmsg').textContent='سجّلي أول وزن، وهيظهر لك الهدف الأول.';return}
+ const a=S.w[k[0]],z=S.w[k[n-1]],goal=a*.95,days=(p,q)=>Math.round((at(q)-at(p))/864e5);
+ let m='الهدف الأول: '+kg(goal)+'. ';
+ m+=n<2?'خدي وقتك.':z<=goal?'وصلتِ للهدف الأول. اسألي الدكتور: نكمل ولا نثبت؟':z<a?'نزلتِ '+kg(a-z)+' من البداية.':'لسه مانزلش، وده عادي في الأول.';
+ const b=k.filter(d=>{const g=days(d,k[n-1]);return g>=21&&g<=42}).pop();
+ if(b&&(S.w[b]-z)/days(b,k[n-1])*30>4)m+=' النزول أسرع من اللازم. زودي الأكل شوية، خصوصًا البروتين، وكلمي الدكتور عشان العضم وجرعة الضغط.';
+ $('wmsg').textContent=m};
+$('wf').onsubmit=e=>{e.preventDefault();keep();const v=parseFloat($('kg').value);if(!num(v,35,250))return;S.w[iso(new Date())]=v;$('kg').value='';save();drawW();drawDue()};
+$('wl').onclick=e=>{const d=e.target.dataset.w;if(d){delete S.w[d];save();drawW();drawDue()}};
+// القياس الشهري: S.m[تاريخ] = {c: وسط، r: عدات}
+const drawM=()=>{
+ const k=Object.keys(S.m).sort();
+ $('ml').innerHTML=k.slice(-12).reverse().map(d=>{const x=S.m[d];return`<div><span>${fmt(d)}<b>${[x.c?'الوسط '+ar(x.c)+' سم':'',x.r!=null?'الكرسي '+ar(x.r):''].filter(Boolean).join('، ')}</b></span><button data-m="${d}">امسحي</button></div>`}).join('');
+ const c=k.filter(d=>S.m[d].c).map(d=>S.m[d].c),q=k.filter(d=>S.m[d].r!=null).map(d=>S.m[d].r),t=[];
+ if(c.length>1&&c[c.length-1]<c[0])t.push('وسطك قل '+ar(c[0]-c[c.length-1])+' سم');
+ if(q.length>1&&q[q.length-1]>q[0])t.push('بتقومي من الكرسي '+ar(q[q.length-1]-q[0])+' مرات زيادة');
+ $('mmsg').textContent=t.length?t.join('، ')+' من أول قياس.':k.length>1?'كملي. التغيير بياخد وقت.':k.length?'ده أول قياس. قارني الشهر الجاي.':''};
+$('mf').onsubmit=e=>{e.preventDefault();keep();const c=parseFloat($('waist').value),q=parseInt($('reps').value,10),d=iso(new Date()),x={...(S.m[d]||{})};if(num(c,40,200))x.c=c;if(num(q,0,60))x.r=q;if(!('c' in x)&&!('r' in x))return;S.m[d]=x;$('waist').value=$('reps').value='';save();drawM();drawDue()};
+$('ml').onclick=e=>{const d=e.target.dataset.m;if(d){delete S.m[d];save();drawM();drawDue()}};
+// التحاليل: S.lab = [{d: تاريخ، k: نوع، v: رقم}]
+$('lk').innerHTML=Object.keys(LABS).map(k=>`<option value="${k}">${LABS[k]}</option>`).join('');
+const nf=v=>'\u200e'+ar(v);
+const drawL=()=>{$('ld').max=iso(new Date());if(!$('ld').value)$('ld').value=iso(new Date());
+ $('ll').innerHTML=S.lab.map((l,i)=>({l,i})).sort((a,b)=>a.l.d<b.l.d?1:a.l.d>b.l.d?-1:0).slice(0,40).map(({l,i})=>`<div><span>${fmt(l.d)}<b>${LABS[l.k]}: ${nf(l.v)}</b></span><button data-l="${i}">امسحي</button></div>`).join('')};
+$('lf').onsubmit=e=>{e.preventDefault();keep();const k=$('lk').value,v=parseFloat($('lv').value),d=$('ld').value;if(!has(LABS,k)||!num(v,-20,1e5)||!okD(d)||d>iso(new Date()))return;S.lab.push({d,k,v});$('lv').value='';save();drawL()};
+$('ll').onclick=e=>{const i=e.target.dataset.l;if(i!=null){S.lab.splice(+i,1);save();drawL()}};
+// الملاحظات: S.note = [{d: تاريخ، x: نص}]
+const drawN=()=>{const box=$('nl');box.textContent='';S.note.map((n,i)=>({n,i})).reverse().slice(0,30).forEach(({n,i})=>{const d=document.createElement('div'),s=document.createElement('span'),b=document.createElement('button');const k=document.createElement('b');k.textContent=n.x;s.append(fmt(n.d),k);b.textContent='امسحي';b.dataset.n=i;d.append(s,b);box.append(d)})};
+$('nf').onsubmit=e=>{e.preventDefault();keep();const x=$('nx').value.trim().slice(0,300);if(!x)return;S.note.push({d:iso(new Date()),x});$('nx').value='';save();drawN()};
+$('nl').onclick=e=>{const i=e.target.dataset.n;if(i!=null){S.note.splice(+i,1);save();drawN()}};
+// ملخص للدكتور، بأرقام لاتيني عشان يتقري في أي مكان
+const summary=()=>{
+ const t=now(),o=['ملخص المتابعة، '+fmtL(iso(new Date()))],r1=x=>Math.round(x*10)/10;
+ o.push('البرنامج: يوم '+t+' من 365، المستوى '+(active(t)+1)+' ('+ST[active(t)][0]+'). أيام خلصت: '+Object.keys(S.done).length+'.');
+ const a7=avg(7),a30=avg(30);
+ if(a30){const hi=a30.r.reduce((x,y)=>y.s>x.s?y:x),lo=a30.r.reduce((x,y)=>y.s<x.s?y:x);o.push('الضغط: '+(a7?'متوسط 7 أيام '+a7.s+'/'+a7.d+' ('+a7.n+' قراءات). ':'')+'متوسط 30 يوم '+a30.s+'/'+a30.d+' ('+a30.n+' قراءات). أعلى قراءة '+hi.s+'/'+hi.d+' يوم '+fmtL(hi.t.slice(0,10))+'، وأقل قراءة '+lo.s+'/'+lo.d+'.')}else o.push('الضغط: مفيش قراءات في آخر 30 يوم.');
+ const wk=Object.keys(S.w).sort();if(wk.length){const a=S.w[wk[0]],z=S.w[wk[wk.length-1]];o.push('الوزن: '+z+' كيلو يوم '+fmtL(wk[wk.length-1])+(wk.length>1?'. كان '+a+' يوم '+fmtL(wk[0])+'، الفرق '+r1(z-a)+' كيلو.':'.'))}
+ const mk=Object.keys(S.m).sort(),c=mk.filter(d=>S.m[d].c),q=mk.filter(d=>S.m[d].r!=null);
+ if(c.length)o.push('الوسط: '+S.m[c[c.length-1]].c+' سم'+(c.length>1?'، كان '+S.m[c[0]].c+' يوم '+fmtL(c[0]):'')+'.');
+ if(q.length)o.push('القيام من الكرسي في 30 ثانية: '+S.m[q[q.length-1]].r+(q.length>1?'، كان '+S.m[q[0]].r+' يوم '+fmtL(q[0]):'')+'.');
+ const f={heel:0,sore:0,bp:0,bad:0};for(let d=Math.max(1,t-29);d<=t;d++)if(has(f,S.feel[d]||''))f[S.feel[d]]++;
+ o.push('آخر 30 يوم بالأيام: وجع الكعب '+f.heel+'، زيادة وجع أو تورم '+f.sore+'، دوخة أو ضغط عالي '+f.bp+'، وقعة أو التواء '+f.bad+'.');
+ const by={};for(const l of S.lab)(by[l.k]=by[l.k]||[]).push(l);
+ for(const k in LABS)if(by[k]){const a=by[k].sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:0),z=a[a.length-1],p=a[a.length-2];o.push(LABS[k]+': '+z.v+' ('+fmtL(z.d)+')'+(p?'، قبلها '+p.v+' ('+fmtL(p.d)+')':'')+'.')}
+ const wd=Object.keys(S.wt).filter(d=>d>ago(7));if(wd.length)o.push('الميه: متوسط '+r1(wd.reduce((a,d)=>a+S.wt[d],0)/wd.length)+' كوباية في اليوم (أيام مسجّلة: '+wd.length+').');
+ for(const n of S.note.slice(-5))o.push('ملاحظة '+fmtL(n.d)+': '+n.x);
+ return o.join('\n')};
+const copy=async(el,msg)=>{let ok=false;try{await navigator.clipboard.writeText(el.value);ok=true}catch(e){try{el.focus();el.select();ok=document.execCommand('copy')}catch(_){}}msg.textContent=ok?'اتنسخ. الصقيه في واتساب أو في رسالة.':'اضغطي مطولًا على النص واختاري نسخ.'};
+$('mk').onclick=()=>{$('sum').value=summary();$('sum').hidden=false;$('cp').hidden=false;$('sh').hidden=!(navigator.share&&canEmbed);$('smsg').textContent=''};
+$('cp').onclick=()=>copy($('sum'),$('smsg'));
+$('sh').onclick=()=>{try{navigator.share({text:$('sum').value}).catch(()=>{})}catch(e){}};
+// النسخة الاحتياطية: كود نصي يتنسخ ويترجّع
+const enc=o=>'AY3.'+btoa(unescape(encodeURIComponent(JSON.stringify(o)))),dec=s=>{s=s.replace(/\s+/g,'');if(s.slice(0,4)!=='AY3.')throw 0;return JSON.parse(decodeURIComponent(escape(atob(s.slice(4)))))};
+$('bk').onclick=()=>{S.bk=iso(new Date());save();$('bkt').value=enc(S);$('bkt').hidden=false;$('bkc').hidden=false;$('bkm').textContent='الكود جاهز. انسخيه وابعتيه لنفسك.'};
+$('bkc').onclick=()=>copy($('bkt'),$('bkm'));
+let armed=false;
+$('rst').oninput=()=>{armed=false;$('rmsg').textContent=''};
+$('rsb').onclick=()=>{let r;try{r=dec($('rst').value)}catch(e){armed=false;$('rmsg').textContent='الكود مش صحيح. انسخيه كله من غير نقص.';return}
+ if(!armed){armed=true;$('rmsg').textContent='ده هيبدّل كل المسجّل على الجهاز ده بالنسخة. اضغطي "رجّعي النسخة" تاني للتأكيد.';return}
+ armed=false;S=clean(r);save();$('rst').value='';all(now());$('rmsg').textContent='النسخة رجعت.'};
+let dp=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('inst').hidden=false});
+$('inst').onclick=()=>{if(dp){dp.prompt();dp=null}$('inst').hidden=true};
+// التبويبات
+const TABS=['today','food','log','plan','more'];
+const show=()=>{const h=location.hash.slice(1),t=TABS.includes(h)?h:'today';document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+t);document.querySelectorAll('.tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+t)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});scrollTo(0,0)};
+addEventListener('hashchange',show);
+const all=d=>{go(d);drawB();drawW();drawM();drawL();drawN()};
+if(!mem)$('store').textContent='المتصفح ده مش بيحفظ. افتحي التطبيق من متصفح عادي مش خفي.';
+all(day);show();
+if(!canEmbed)$('ics').textContent='أو ملف تنبيهات الميه للتقويم، وده موجود في النسخة اللي على جيت هب.';
+// لما التطبيق يرجع يتفتح: حدّثي اليوم والميه
+let tday=now();
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;const t=now();if(t!==tday){if(day===tday)day=t;tday=t;draw()}else{drawDue();drawH()}});
+if('serviceWorker' in navigator&&canEmbed)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
-<style>button:disabled{opacity:.45;cursor:default}[hidden]{display:none!important}</style>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input:not(#start),textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

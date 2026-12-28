@@ -1,0 +1,27 @@
+{
+ "name": "سنة على رجلين ثابتة",
+ "short_name": "تماريني",
+ "description": "تمارين وأكل وقياسات يوم بيوم",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#9c1f4a",
+ "theme_color": "#9c1f4a",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
